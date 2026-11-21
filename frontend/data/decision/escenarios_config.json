@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "n": 20000,
+  "semilla": 20270606,
+  "nota": "Rangos de EJEMPLO (origen demo): no salen de datos ni de una encuesta. El equipo debe reemplazarlos y guardar una versión nueva. Cada rango es [mínimo, moda, máximo].",
+  "escenarios": {
+    "adverso": {
+      "origen": "demo",
+      "participacion_delta_pp": [-4, -2, 0],
+      "retencion_pct": [85, 90, 95],
+      "conversion_pct": [0, 2, 5]
+    },
+    "base": {
+      "origen": "demo",
+      "participacion_delta_pp": [-2, 0, 2],
+      "retencion_pct": [92, 97, 100],
+      "conversion_pct": [3, 6, 9]
+    },
+    "optimista": {
+      "origen": "demo",
+      "participacion_delta_pp": [0, 2, 4],
+      "retencion_pct": [97, 100, 103],
+      "conversion_pct": [8, 12, 16]
+    }
+  }
+}

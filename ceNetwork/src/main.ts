@@ -9,6 +9,8 @@ import '@fontsource/jetbrains-mono/700.css';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './styles/network.css';
+import { montarSenal } from './senal';
+import { botonAlternativa } from './alternativas';
 
 import { buildConfig } from './config';
 import {
@@ -267,6 +269,8 @@ export function createCeNetworkApp(overrides: Partial<CeNetworkConfig> = {}): vo
   let themeMode: ThemeMode = config.defaultTheme;
   let theme: MapThemePalette = getMapTheme(themeMode);
   applyThemeCssVariables(theme);
+  // Medidor y alertas: no dependen del mapa, así que se montan primero (siguen funcionando aunque WebGL falle)
+  const senalCtl = montarSenal(document.getElementById('cenet-sc-root') as HTMLElement, { apiUrl: config.apiUrl, apiToken: config.apiToken });
 
   // Modo debug oculto: solo activo cuando la URL contiene ?debug=1
   const isDebugMode =
@@ -1382,6 +1386,7 @@ export function createCeNetworkApp(overrides: Partial<CeNetworkConfig> = {}): vo
         <p class="cenet-post-card__text">${escapeHtml(cleanedTitle)}</p>
         <div class="cenet-post-card__foot">
           ${renderMetricsGroup(n.likesCount, n.commentsCount, n.sharesCount)}
+          ${botonAlternativa({ tipo: 'narrativa', sentimiento: n.sentimiento === 'pos' ? 'pos' : n.sentimiento === 'neg' ? 'neg' : 'neu', titulo: `Narrativa: ${cleanedTitle.slice(0, 90)}`, datos: { cuentas: n.fuentes.length, posts: n.count, plataformas: n.plataformas, texto: cleanedTitle.slice(0, 280) } })}
           ${
             n.url
               ? `<a class="cenet-post-link" href="${escapeHtml(n.url)}" target="_blank" rel="noopener"><span>Abrir publicación</span>${LUCIDE_SVG.externalLink}</a>`
@@ -3028,6 +3033,7 @@ export function createCeNetworkApp(overrides: Partial<CeNetworkConfig> = {}): vo
     zoom = true
   ): void {
     lastSearchSummary = summary;
+    void senalCtl.cargar(summary.id || null);   // solo lee el historial: sin Apify ni Gemini
 
     realStateVolumes.clear();
     realMunVolumes.clear();

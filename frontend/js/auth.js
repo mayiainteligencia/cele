@@ -70,6 +70,7 @@ const NAV = [
   { page: 'conocimiento', icon: 'book-user', label: 'Conocimiento', href: 'conocimiento.html', i18n: 'nav.conocimiento' },
   { page: 'viral', icon: 'radio-tower', label: 'Viral Intelligence', href: 'viral.html', i18n: 'nav.viral' },
   { page: 'ceNetwork', icon: 'globe', label: 'ceNetwork · Escucha Social', href: CENETWORK_URL, external: true, i18n: 'nav.cenetwork' },
+  { page: 'decision',   icon: 'target', label: 'Centro de decisión', href: 'decision.html', i18n: 'nav.decision' },
   { page: 'decisiones', icon: 'gavel', label: 'Sala de decisiones', href: 'decisiones.html', i18n: 'nav.decisiones' },
   { page: 'alertas',    icon: 'bell',  label: 'Alertas',            href: 'alertas.html',    i18n: 'nav.alertas' },
   {

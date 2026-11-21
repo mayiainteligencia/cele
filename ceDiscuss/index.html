@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2F6B4F">
+  <meta name="description" content="OídoNacional: comparte lo que necesitas en tu estado y municipio. Quejas, proyectos, ideas y necesidades para saber qué necesita la población.">
+  <title>OídoNacional — Lo que México necesita, contado por quienes lo viven</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232F6B4F'/%3E%3Ccircle cx='16' cy='14' r='5' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Cpath d='M16 28c-4-4-8-8-8-14' fill='none' stroke='%23E2A62B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#inicio" aria-label="OídoNacional, inicio"><span class="brand__mark" aria-hidden="true"></span><span>Oído<strong>Nacional</strong></span></a>
+      <nav class="site-nav" aria-label="Secciones">
+        <a href="#como-funciona">Cómo funciona</a><a href="#mapa">Mapa</a><a href="#voces">Voces</a><a href="#cifras">Cifras</a><a href="#privacidad">Privacidad</a>
+      </nav>
+      <a class="btn btn--primary btn--sm site-header__cta" href="#compartir">Compartir mi voz</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-t">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Herramienta ciudadana</p>
+          <h1 id="hero-t">Lo que México necesita, contado por quienes lo viven.</h1>
+          <p class="lead hero__lead">Cuéntanos qué te preocupa, qué te hace falta o qué proyecto mejoraría tu municipio. Juntas, las voces muestran qué necesita la población.</p>
+          <div class="hero__actions"><a class="btn btn--primary btn--lg" href="#compartir">Compartir mi voz</a><a class="link-arrow" href="#voces">Leer lo que dicen otras personas</a></div>
+        </div>
+        <aside class="hero__index" aria-label="Qué puedes compartir">
+          <p class="hero__index-title">Puedes compartir</p>
+          <ul>
+            <li><span class="hero__n">01</span><span><strong>Una queja</strong> sobre algo que no funciona.</span></li>
+            <li><span class="hero__n">02</span><span><strong>Un proyecto</strong> que valdría la pena construir.</span></li>
+            <li><span class="hero__n">03</span><span><strong>Una idea</strong> para mejorar tu comunidad.</span></li>
+            <li><span class="hero__n">04</span><span><strong>Una necesidad</strong> que hoy nadie atiende.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona" aria-labelledby="como-t">
+      <div class="container">
+        <header class="section__head"><p class="eyebrow">Cómo funciona</p><h2 id="como-t">Tres pasos, unos minutos.</h2></header>
+        <ol class="steps">
+          <li class="step"><span class="step__n" aria-hidden="true">1</span><h3>Elige tu lugar</h3><p>Marca tu estado y tu municipio en el mapa o en las listas. Nunca te pedimos tu dirección.</p></li>
+          <li class="step"><span class="step__n" aria-hidden="true">2</span><h3>Cuéntanos</h3><p>Escribe qué pasa o qué propones. Puedes hacerlo de forma anónima.</p></li>
+          <li class="step"><span class="step__n" aria-hidden="true">3</span><h3>Ayuda a priorizar</h3><p>Lo que se repite en más lugares sube. Así se ve qué necesita la gente.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="mapa" aria-labelledby="mapa-t">
+      <div class="container">
+        <header class="section__head"><p class="eyebrow">Paso 1</p><h2 id="mapa-t">Elige tu lugar</h2><p class="lead">Toca tu estado y luego tu municipio. Lo que elijas se usará en el formulario.</p></header>
+        <div class="map-layout">
+          <div class="map-wrap">
+            <div id="map" class="map" role="region" aria-label="Mapa de México. Si prefieres no usar el mapa, elige tu estado y municipio en las listas que están al lado."></div>
+            <div class="map-controls" role="group" aria-label="Controles del mapa">
+              <button type="button" class="map-btn" data-map="in" aria-label="Acercar el mapa"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              <button type="button" class="map-btn" data-map="out" aria-label="Alejar el mapa"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <button type="button" class="map-btn" data-map="reset" aria-label="Ver todo México y quitar el lugar elegido"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <div class="map-side">
+            <h3 class="map-side__title">O elige en las listas</h3>
+            <div class="field"><label class="field__label" for="m-state">Estado</label><select id="m-state"><option value="">Cargando estados…</option></select></div>
+            <div class="field"><label class="field__label" for="m-mun">Municipio</label><select id="m-mun" disabled><option value="">Primero elige un estado</option></select></div>
+            <p class="map-side__summary" id="place-summary" role="status" aria-live="polite"></p>
+            <ul class="legend" aria-label="Qué significan los colores">
+              <li><i class="sw sw--0"></i>Estado sin voces</li><li><i class="sw sw--1"></i>1 o 2 voces</li><li><i class="sw sw--2"></i>3 o 4 voces</li><li><i class="sw sw--3"></i>5 o más voces</li>
+            </ul>
+            <a class="btn btn--primary" href="#compartir">Continuar y contar mi voz</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compartir" aria-labelledby="form-title">
+      <div class="container container--narrow">
+        <header class="section__head"><p class="eyebrow">Paso 2</p><h2 id="form-title">Comparte tu voz</h2><p class="lead">Los campos con asterisco son necesarios. El resto es opcional.</p></header>
+        <div id="form-root"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="voces" aria-labelledby="voces-t">
+      <div class="container">
+        <header class="section__head"><p class="eyebrow">Paso 3</p><h2 id="voces-t">Voces recientes</h2><p class="lead">Lo que están compartiendo otras personas. Las marcadas como ejemplo muestran cómo se verá el muro.</p></header>
+        <div id="wall-root"></div>
+      </div>
+    </section>
+
+    <section class="section" id="cifras" aria-labelledby="cifras-t">
+      <div class="container">
+        <header class="section__head"><p class="eyebrow">En conjunto</p><h2 id="cifras-t">Qué se está diciendo</h2></header>
+        <div class="stats" id="stats" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="privacidad" aria-labelledby="priv-t">
+      <div class="container">
+        <header class="section__head"><p class="eyebrow">Privacidad y transparencia</p><h2 id="priv-t">Qué guardamos y qué no</h2><p class="lead">Queremos saber qué necesita la gente, no quién es. Por eso pedimos lo mínimo.</p></header>
+        <div class="privacy">
+          <div class="privacy__col"><h3>Lo que guardamos</h3>
+            <ul class="ticks ticks--yes">
+              <li>El tipo y la categoría de tu voz.</li><li>El título y la descripción que escribes.</li><li>Tu estado y tu municipio, nada más fino que eso.</li><li>La fecha en que la compartes.</li><li>Tu nombre o contacto, solo si decides escribirlo. No se muestra públicamente.</li>
+            </ul></div>
+          <div class="privacy__col"><h3>Lo que no guardamos</h3>
+            <ul class="ticks ticks--no">
+              <li>Tu dirección, ni calle, ni número, ni coordenadas.</li><li>Tu dirección IP.</li><li>Tu ubicación del teléfono: la eliges tú en el mapa o en las listas.</li><li>Cookies de seguimiento o publicidad.</li>
+            </ul></div>
+        </div>
+        <p class="privacy__note"><strong>Tu voz se publica sin tu nombre ni tu contacto.</strong> Evita escribir datos personales de otras personas en tu descripción.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="brand brand--footer"><span class="brand__mark" aria-hidden="true"></span><span>Oído<strong>Nacional</strong></span></p>
+      <p class="site-footer__text">Un espacio ciudadano para que se sepa qué necesita la población. Sin cuentas, sin rastreo.</p>
+      <nav aria-label="Pie de página"><a href="#privacidad">Privacidad</a><a href="#como-funciona">Cómo funciona</a><a href="#inicio">Volver arriba</a></nav>
+    </div>
+  </footer>
+
+  <div class="cta-sticky" id="cta-sticky"><a class="btn btn--primary btn--lg" href="#compartir">Compartir mi voz</a></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

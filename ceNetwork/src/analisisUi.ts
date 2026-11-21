@@ -11,6 +11,7 @@ export interface Ayuda { pasos: () => string; enlazar: (el: HTMLElement) => void
 
 const esc = (s: unknown) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
+import { botonAlternativa } from './alternativas';
 const BORRADOR = 'Borrador: validar antes de publicar';
 const nom = (s: string) => s.replace(/_/g, ' ');
 
@@ -145,12 +146,13 @@ async function panepalabrasPintar(el: HTMLElement, summary: SocialApiSummary, id
   const conf = pal.confianza;
   const cuerpoPal = !pal.suficiente
     ? `<div class="cenet-empty-box">${esc(pal.mensaje || 'Sin posts ni comentarios de terceros atribuidos')}.</div>${ayuda.pasos()}`
-    : `${conf?.preliminar ? `<p class="cenet-an-aviso">${esc(conf.etiqueta)} · confianza ${esc(conf.nivel)}</p>` : ''}<div class="cenet-an-cols"><div><h4>Positivas</h4>${barras(pal.positivas || [], 'is-pos')}</div><div><h4>Negativas</h4>${barras(pal.negativas || [], 'is-neg')}</div></div>
+    : `${conf?.preliminar ? `<p class="cenet-an-aviso">${esc(conf.etiqueta)} · confianza ${esc(conf.nivel)}</p>` : ''}<div class="cenet-an-cols"><div><h4>Positivas</h4>${barras(pal.positivas || [], 'is-pos')}${botonAlternativa({ tipo: 'palabras', sentimiento: 'pos', titulo: 'Palabras positivas más repetidas', datos: { palabras: (pal.positivas || []).slice(0, 6).map((f) => f.palabra) } })}</div><div><h4>Negativas</h4>${barras(pal.negativas || [], 'is-neg')}${botonAlternativa({ tipo: 'palabras', sentimiento: 'neg', titulo: 'Palabras negativas más repetidas', datos: { palabras: (pal.negativas || []).slice(0, 6).map((f) => f.palabra) } })}</div></div>
        <p class="cenet-an-nota">Base: ${pal.muestra_posts ?? pal.muestra} posts${pal.muestra_comentarios ? ` + ${pal.muestra_comentarios} comentarios` : ''} de terceros atribuidos a la persona. Cada barra cuenta los que contienen la palabra o sus variantes.</p>`;
   let cuerpoTem: string;
   if (tem?.temas?.length) {
     cuerpoTem = `<p class="cenet-an-nota">Base: ${tem.muestra_posts ?? tem.muestra} posts${tem.muestra_comentarios ? ` + ${tem.muestra_comentarios} comentarios` : ''}${tem.confianza?.preliminar ? ` · ${esc(tem.confianza.etiqueta)}` : ''}. Un lote clasificado por IA; los conteos son de código.</p><div class="cenet-an-tipos">${(tem.tipos_mensaje || []).map((t) => `<span class="cenet-meta-tag">${esc(nom(t.tipo))}: <strong>${t.posts}</strong></span>`).join('')}</div>` +
       tem.temas.map((t) => `<div class="cenet-an-tema"><b>${esc(nom(t.tema))}</b> <span class="cenet-card__badge">${t.posts} ${t.posts === 1 ? 'post' : 'posts'}${t.comentarios ? ` + ${t.comentarios} com.` : ''}</span>
+        ${botonAlternativa({ tipo: 'tema', sentimiento: 'neu', titulo: `Tema: ${nom(t.tema)}`, datos: { posts: t.posts, ejemplos: t.ejemplos.slice(0, 2).map((x) => x.texto) } })}
         ${t.ejemplos.map((x) => `<blockquote>${esc(x.texto)}${x.url ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">ver</a>` : ''}</blockquote>`).join('')}</div>`).join('') +
       `<p class="cenet-an-nota">${indicadorModelo(tem.modelo ? [tem.modelo] : [])}</p>`;
   } else if (!pal.suficiente) {

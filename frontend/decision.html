@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Centro de decisión: meta electoral, brecha, mapa de oportunidades y ciclo de ejecución — Cerebro Electoral (CE).">
+  <title>Centro de decisión — Cerebro Electoral (CE)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/colors.css">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/decision.css">
+</head>
+<body data-page="decision">
+
+  <nav class="sidebar" id="sidebar" aria-label="Navegación principal"></nav>
+
+  <main class="main" id="main-content" style="padding-top:calc(var(--filter-bar-height) + var(--space-md));">
+    <div class="mando-workspace animate-fade-in-up">
+
+      <section class="mando-header">
+        <div class="mando-header__title-box">
+          <h1><i data-lucide="target" style="color:var(--accent-cyan);"></i> Centro de decisión</h1>
+          <p>De la meta electoral a la brecha, de la brecha a las oportunidades, y de ahí a la ejecución. Meta y brecha, mapa de oportunidades, segmentos, escenarios e intervenciones con tareas. La medición con territorios testigo sigue en la fase 3.</p>
+        </div>
+      </section>
+
+      <div class="dec-banner" id="dec-demo-banner" role="status" hidden></div>
+
+      <section class="panel" aria-labelledby="t-ciclo">
+        <h2 class="panel__titulo" id="t-ciclo">Ciclo de decisión</h2>
+        <ol class="dec-ciclo" id="dec-ciclo"></ol>
+      </section>
+
+      <section aria-labelledby="t-meta">
+        <h2 class="panel__titulo" id="t-meta">Meta y brecha</h2>
+        <div class="dec-kpis" id="dec-kpis"></div>
+        <div class="dec-dos">
+          <div class="panel">
+            <div id="dec-mapa" class="dec-mapa" role="img" aria-label="Mapa de Campeche coloreado por brecha de votos por municipio"></div>
+            <div class="dec-escala" id="dec-escala"></div>
+          </div>
+          <div class="panel"><div class="tabla-caja"><table class="tabla" id="dec-tabla-mun"></table></div></div>
+        </div>
+        <details class="panel dec-detalle" id="dec-comprobar">
+          <summary>Cómo comprobar a mano la brecha de una sección</summary>
+          <label class="dec-campo"><span>Sección</span><select id="dec-sel-sec"></select></label>
+          <ol class="dec-pasos" id="dec-pasos"></ol>
+        </details>
+      </section>
+
+      <section aria-labelledby="t-opor">
+        <h2 class="panel__titulo" id="t-opor">Mapa de oportunidades <span class="dec-proxy-tag">Proxy, sin encuesta</span></h2>
+        <p class="dec-nota">El puntaje combina tres componentes con pesos editables. La probabilidad de mover la brecha se aproxima con la cercanía al líder y la abstención de 2024; el costo, con el tipo de sección. Ninguno sustituye una encuesta. Toca una fila para ver su cálculo.</p>
+        <div class="dec-leyenda dec-leyenda--fila" id="dec-leyenda-comp"></div>
+        <div class="panel"><div class="tabla-caja"><table class="tabla" id="dec-tabla-sec"></table></div></div>
+      </section>
+
+      <section aria-labelledby="t-seg">
+        <h2 class="panel__titulo" id="t-seg">Segmentos <span class="dec-proxy-tag">Proxy, sin encuesta</span></h2>
+        <div class="panel">
+          <label class="dec-campo"><span>Territorio</span><select id="dec-sel-mun"></select></label>
+          <div id="dec-segmentos"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-esc">
+        <h2 class="panel__titulo" id="t-esc">Escenarios <span class="dec-proxy-tag">Sin validar</span></h2>
+        <div id="dec-conexion"></div>
+        <p class="dec-nota">Monte Carlo con semilla fija, corrido por el pipeline. Esta página solo lee la última corrida guardada y puede pedir una nueva. Son escenarios con supuestos explícitos y rangos editables, no pronósticos.</p>
+        <div class="panel"><div id="dec-escenarios"></div></div>
+        <details class="panel dec-detalle"><summary>Supuestos de los escenarios y pedir una corrida nueva</summary><div id="dec-esc-form"></div></details>
+      </section>
+
+      <section aria-labelledby="t-eje">
+        <h2 class="panel__titulo" id="t-eje">Intervenciones y tareas</h2>
+        <p class="dec-nota">El efecto esperado de cada intervención es un supuesto del equipo y no tiene valor por defecto: sin efecto declarado, la intervención no entra al escenario. Las tareas se crean con un clic desde una oportunidad del mapa o desde una alerta de ceNetwork. Se guardan en la API de ceNetwork, no en este navegador.</p>
+        <div class="dec-acc" id="dec-demo-acc"></div>
+        <div class="panel"><h3 class="dec-h3">Catálogo de intervenciones</h3><div id="dec-interv"></div><div id="dec-interv-form" class="dec-formbox"></div></div>
+        <div class="panel"><h3 class="dec-h3">Tareas</h3><div id="dec-tareas"></div></div>
+        <div class="panel"><h3 class="dec-h3">Bitácora de ejecución</h3><ul class="dec-bitacora" id="dec-bit-api"></ul></div>
+      </section>
+
+      <section aria-labelledby="t-sup">
+        <h2 class="panel__titulo" id="t-sup">Supuestos (editables y versionados)</h2>
+        <div class="dec-dos">
+          <div class="panel"><div id="dec-form"></div></div>
+          <div class="panel"><h3 class="dec-h3">Bitácora de auditoría</h3><ul class="dec-bitacora" id="dec-bitacora"></ul></div>
+        </div>
+      </section>
+
+      <p class="dec-gobernanza" id="dec-gobernanza"></p>
+    </div>
+  </main>
+
+  <script src="js/procedencia.js"></script>
+  <script src="js/filtros.js"></script>
+  <script src="js/territorio.js"></script>
+  <script src="js/electoral.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/decision.js"></script>
+  <script src="js/vistas/decision.js"></script>
+  <script src="js/vistas/decision_fase2.js"></script>
+</body>
+</html>

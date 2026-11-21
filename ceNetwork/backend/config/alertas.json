@@ -1,0 +1,15 @@
+{
+  "ventana_horas": 6,
+  "pico_desviaciones": 3.0,
+  "pico_min_negativos": 10,
+  "pico_min_sin_base": 15,
+  "narrativa_similitud": 0.6,
+  "narrativa_min_cuentas": 3,
+  "narrativa_min_posts": 3,
+  "caida_critica": 15,
+  "caida_atencion": 8,
+  "alcance_alto": 500,
+  "negativos_atencion_pct": 60,
+  "posponer_horas": 1,
+  "oportunidad_inter": 100
+}

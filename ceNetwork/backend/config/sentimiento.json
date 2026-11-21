@@ -1,0 +1,9 @@
+{
+  "peso_post": 1.0,
+  "peso_comentario": 0.5,
+  "escala_interaccion": 50,
+  "tope_interaccion": 200,
+  "umbrales": { "favorable": 60, "dividido": 40, "adverso": 25 },
+  "tendencia_estable": 3,
+  "series_max": 8
+}

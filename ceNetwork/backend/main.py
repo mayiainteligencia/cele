@@ -31,7 +31,7 @@ from social import referentes
 from social import quesesabe
 from social import persona as persona_mod
 from social import plataformas as plataformas_mod
-from social import analisis, coincidencia, entidades, historial, lexico, llm, monitoreo, radar
+from social import alertas as alertas_sc, decision as decision_mod, alternativas as alternativas_mod, analisis, coincidencia, entidades, historial, lexico, llm, monitoreo, radar, senal
 from social.identidad import puntaje_identidad, verificar_con_gemini, verificar_lote
 from social.pipeline import descarte_registro, get_pysentimiento_analyzer, parse_iso_datetime, process_facebook_posts
 
@@ -661,6 +661,200 @@ async def temas_calcular(hid: str):
 @app.get("/analisis/{hid}/estimado", dependencies=[Depends(verify_api_token)])
 async def analisis_estimado(hid: str):
     return analisis.estimado(_entrada(hid)["resumen"])
+
+
+# ───────── medidor de sentimiento y alertas emergentes ─────────
+def _scope_alertas(hid: str) -> Dict[str, Any]:
+    e = _entrada(hid)
+    return e
+
+
+@app.get("/senal/{hid}", dependencies=[Depends(verify_api_token)])
+async def senal_obtener(hid: str):
+    """Índice de sentimiento y alertas de una búsqueda guardada. Solo lee el historial: no llama a Apify ni a Gemini."""
+    e = _entrada(hid)
+    try:
+        todas = alertas_sc.evaluar_busqueda(hid)
+    except Exception as exc:   # una alerta que falla nunca debe romper el medidor
+        print(f"[alertas] No se pudieron evaluar: {exc}")
+        todas = e["resumen"].get("alertas") or []
+    return {"senal": senal.panel(hid, e["resumen"]), "alertas": [a for a in todas if alertas_sc.visible(a)], "tema": e["tema"]}
+
+
+@app.get("/alertas-sc", dependencies=[Depends(verify_api_token)])
+async def alertas_sc_listar(demo: bool = False, demo_bandejas: bool = False, todas: bool = False):
+    """Centro de alertas. Por defecto solo las visibles; con todas=true también pospuestas y atendidas (el cliente filtra sin volver a pedir).
+    demo=true: una alerta crítica de fixture; demo_bandejas=true: 12 alertas de ejemplo."""
+    if demo:
+        return [alertas_sc.demo()]
+    if demo_bandejas:
+        return alertas_sc.demo_bandejas()
+    out = []
+    for h in historial.listar()[:40]:
+        e = historial.obtener(h["id"])
+        out += [alertas_sc.normalizar({**a, "tema": h["tema"]}) for a in (e or {}).get("resumen", {}).get("alertas") or [] if todas or alertas_sc.visible(a)]
+    return sorted(out, key=lambda a: (alertas_sc.NIVELES.index(a["nivel"]), a.get("creada") or ""))
+
+
+class AlternativaReq(BaseModel):
+    hid: Optional[str] = None
+    contexto: Dict[str, Any]
+
+
+class AlternativaCambio(BaseModel):
+    atendida: Optional[bool] = None
+    guardada: Optional[bool] = None
+    alternativa: Optional[Dict[str, Any]] = None
+
+
+@app.post("/alternativas", dependencies=[Depends(verify_api_token)])
+def alternativas_proponer(req: AlternativaReq):
+    """Una sola petición a Gemini por contexto; si ya se generó se devuelve la guardada. Sin cuota, plantillas base."""
+    return {**alternativas_mod.obtener_o_generar(req.hid, req.contexto, _ficha_de), "ia": llm.info_sesion()}
+
+
+@app.put("/alternativas/{hid}/{key}", dependencies=[Depends(verify_api_token)])
+async def alternativas_cambiar(hid: str, key: str, req: AlternativaCambio):
+    """Guardar (también las plantillas) y marcar como atendida. Recibe la propuesta completa en `alternativa`."""
+    if hid == "demo" or not req.alternativa:
+        return {**(req.alternativa or {}), "atendida": bool(req.atendida), "guardada": bool(req.guardada)}
+    p = {**req.alternativa, "clave": key}
+    if req.atendida is not None:
+        p["atendida"] = req.atendida
+    if req.guardada is not None:
+        p["guardada"] = req.guardada
+    alternativas_mod.guardar(_entrada(hid)["id"], p)
+    return p
+
+
+class AlertaScCambio(BaseModel):
+    estado: Optional[str] = None
+    por: Optional[str] = None
+    plan: Optional[Dict[str, Any]] = None
+
+
+def _alerta(hid: str, aid: str):
+    e = _entrada(hid)
+    todas = e["resumen"].get("alertas") or []
+    a = next((x for x in todas if x["id"] == aid), None)
+    if a is None:
+        raise HTTPException(status_code=404, detail="Alerta no encontrada.")
+    return e, todas, a
+
+
+@app.put("/alertas-sc/{hid}/{aid}", dependencies=[Depends(verify_api_token)])
+async def alertas_sc_cambiar(hid: str, aid: str, req: AlertaScCambio):
+    if hid == "demo":
+        return alertas_sc.cambiar(alertas_sc.demo(), req.estado, req.por, req.plan)
+    e, todas, a = _alerta(hid, aid)
+    alertas_sc.cambiar(a, req.estado, req.por, req.plan)
+    historial.anexar(hid, "alertas", todas)
+    return a
+
+
+@app.post("/alertas-sc/{hid}/{aid}/plan", dependencies=[Depends(verify_api_token)])
+def alertas_sc_plan(hid: str, aid: str):
+    """Plan de respuesta: una sola petición a Gemini; si ya se generó, se devuelve el guardado. Sin IA, plan base por plantillas (no se guarda)."""
+    if hid == "demo":
+        return alertas_sc.plan_base(alertas_sc.demo(), None, None)
+    e, todas, a = _alerta(hid, aid)
+    if a.get("plan") and not a["plan"].get("plantilla"):
+        return a["plan"]
+    p = alertas_sc.plan(a, _ficha_de(e), e["resumen"].get("radar"))
+    if not p.get("plantilla"):
+        a["plan"] = p
+        historial.anexar(hid, "alertas", todas)
+    return {**p, "ia": llm.info_sesion()}
+
+
+# ───────── Centro de decisión (Cerebro Electoral, fase 2): intervenciones, tareas, bitácora y escenarios ─────────
+def _por(body: Optional[Dict[str, Any]], x_usuario: Optional[str]) -> str:
+    return ((body or {}).get("por") or x_usuario or "Sin nombre")[:60]
+
+
+def _ok(fn, *a):
+    try:
+        r = fn(*a)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    if r is None:
+        raise HTTPException(status_code=404, detail="No encontrado.")
+    return r
+
+
+@app.get("/decision/intervenciones", dependencies=[Depends(verify_api_token)])
+async def decision_intervenciones():
+    return {"tipos": list(decision_mod.TIPOS), "items": decision_mod.listar_intervenciones()}
+
+
+@app.post("/decision/intervenciones", dependencies=[Depends(verify_api_token)])
+async def decision_intervencion_crear(body: Dict[str, Any], x_usuario: Optional[str] = Header(default=None)):
+    return _ok(decision_mod.crear_intervencion, body, _por(body, x_usuario))
+
+
+@app.put("/decision/intervenciones/{iid}", dependencies=[Depends(verify_api_token)])
+async def decision_intervencion_cambiar(iid: str, body: Dict[str, Any], x_usuario: Optional[str] = Header(default=None)):
+    return _ok(decision_mod.actualizar_intervencion, iid, body, _por(body, x_usuario))
+
+
+@app.get("/decision/tareas", dependencies=[Depends(verify_api_token)])
+async def decision_tareas():
+    return {"estados": list(decision_mod.ESTADOS), "items": decision_mod.listar_tareas()}
+
+
+@app.post("/decision/tareas", dependencies=[Depends(verify_api_token)])
+async def decision_tarea_crear(body: Dict[str, Any], x_usuario: Optional[str] = Header(default=None)):
+    """Crea una tarea. origen.tipo = alerta (hid, aid), oportunidad o manual."""
+    por = _por(body, x_usuario)
+    o = body.get("origen") or {}
+    if o.get("tipo") == "alerta":
+        return _ok(decision_mod.tarea_desde_alerta, o.get("hid") or "", o.get("aid") or "", por)
+    if o.get("tipo") == "oportunidad":
+        return _ok(decision_mod.tarea_desde_oportunidad, body, por)
+    return _ok(decision_mod.crear_tarea, body, por)
+
+
+@app.put("/decision/tareas/{tid}", dependencies=[Depends(verify_api_token)])
+async def decision_tarea_cambiar(tid: str, body: Dict[str, Any], x_usuario: Optional[str] = Header(default=None)):
+    return _ok(decision_mod.cambiar_tarea, tid, body, _por(body, x_usuario))
+
+
+@app.get("/decision/bitacora", dependencies=[Depends(verify_api_token)])
+async def decision_bitacora(limite: int = 100):
+    return decision_mod.listar_bitacora(min(max(limite, 1), 500))
+
+
+@app.get("/decision/escenarios", dependencies=[Depends(verify_api_token)])
+async def decision_escenarios():
+    """Última corrida guardada (la interfaz solo lee) y los supuestos vigentes de los escenarios."""
+    c = decision_mod.ultima_corrida()
+    return {"corrida": c["resultado"] if c else None, "por": c["por"] if c else None, "config": decision_mod.config_escenarios()}
+
+
+@app.put("/decision/escenarios/config", dependencies=[Depends(verify_api_token)])
+async def decision_escenarios_config(body: Dict[str, Any], x_usuario: Optional[str] = Header(default=None)):
+    return _ok(decision_mod.guardar_config_escenarios, body, _por(body, x_usuario))
+
+
+@app.post("/decision/escenarios/corridas", dependencies=[Depends(verify_api_token)])
+def decision_escenarios_correr(body: Dict[str, Any], x_usuario: Optional[str] = Header(default=None)):
+    """Pide una corrida nueva al pipeline. body: {config (fase 1), n, semilla, por}. No usa Apify ni Gemini."""
+    try:
+        return decision_mod.correr_escenarios(body.get("config"), body.get("n"), body.get("semilla"), _por(body, x_usuario))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+
+
+@app.post("/decision/demo", dependencies=[Depends(verify_api_token)])
+async def decision_demo_sembrar(body: Dict[str, Any], x_usuario: Optional[str] = Header(default=None)):
+    return decision_mod.sembrar_demo(_por(body, x_usuario))
+
+
+@app.delete("/decision/demo", dependencies=[Depends(verify_api_token)])
+async def decision_demo_quitar(x_usuario: Optional[str] = Header(default=None)):
+    return decision_mod.quitar_demo(x_usuario or "Sin nombre")
 
 
 @app.get("/ia/estado", dependencies=[Depends(verify_api_token)])

@@ -1,0 +1,44 @@
+/* Tokens de diseño de OídoNacional. Paleta: verde (principal, confianza), rosa mexicano apagado (acento cálido), ámbar (resaltado), neutros cálidos.
+   Contrastes comprobados contra AA: texto #2A251F sobre #FAF6EF 14:1; verde #2F6B4F con blanco 6.3:1; rosa #B23F63 con blanco 5.6:1; #675D50 sobre #FAF6EF 5.9:1. */
+:root {
+  --color-bg: #FAF6EF;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F3ECDF;
+  --color-border: #E1D7C6;
+  --color-border-strong: #C9BCA6;
+  --color-text: #2A251F;
+  --color-muted: #675D50;
+
+  --color-green: #2F6B4F;
+  --color-green-dark: #245640;
+  --color-green-100: #E1EDE4;
+  --color-green-200: #C5DDCB;
+
+  --color-pink: #B23F63;
+  --color-pink-100: #F6E1E8;
+
+  --color-amber: #E2A62B;
+  --color-amber-100: #FBF0D2;
+  --color-amber-text: #6F4A00;
+
+  --color-error: #A12B2B;
+  --color-error-100: #FBE9E7;
+
+  /* Mapa */
+  --map-bg: #F1EADB;
+  --map-land: #DDEBDF;
+  --map-land-hover: #C5DDCB;
+  --map-line: #FFFFFF;
+  --map-level-1: #F6E2A8;
+  --map-level-2: #EDC768;
+  --map-level-3: #E0A526;
+
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem; --space-9: 6rem;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+  --line: 1px solid var(--color-border);
+  --container: 1120px;
+  --tap: 44px;
+  --ease: 160ms ease;
+}

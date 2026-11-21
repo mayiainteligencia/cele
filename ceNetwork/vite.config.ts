@@ -6,11 +6,12 @@ export default defineConfig({
     {
       name: 'dev-entry-swap',
       apply: 'serve',
-      transformIndexHtml(html) {
-        return html.replace(
-          '<script src="./dist/assets/app.js"></script>',
-          '<script type="module" src="/src/main.ts"></script>'
-        );
+      // Con query string (?debug=1, ?demo_alerta=critica) Vite reescribe la ruta a /dist/...; la expresión tolera ambas formas
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          return html.replace(/<script src="\.?\/dist\/assets\/app\.js"><\/script>/, '<script type="module" src="/src/main.ts"></script>');
+        },
       },
     },
   ],

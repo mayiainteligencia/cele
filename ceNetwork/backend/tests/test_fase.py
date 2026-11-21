@@ -4,7 +4,7 @@ import json, os, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 os.environ.update(GEMINI_API_KEY="x", GEMINI_MODELS="m-uno,m-dos", LLM_COOLDOWN_SECONDS="60", FUENTE="apify", APIFY_MAX_X="30", APIFY_MAX_TIKTOK="30", LLM_RPM="1000", LLM_ESTADO_ARCHIVO="/tmp/llm_estado_prueba.json")   # fijados antes de importar: el .env no los pisa
-from social import analisis, historial, lexico, llm, pipeline, radar  # noqa: E402
+from social import alertas, alternativas, analisis, historial, lexico, llm, pipeline, radar, senal  # noqa: E402
 
 TEXTOS = [("Gracias por apoyar a la colonia, buen trabajo", "pos"), ("Es un corrupto y un mentiroso, fuera", "neg"),
           ("Hay baches y basura, abandono total", "neg"), ("Excelente avance en la obra, felicidades", "pos"),
@@ -17,6 +17,95 @@ def demo_resumen():
               "user": {"id": str(100 + i % 3), "name": f"Vecino {i % 3}"}, "atribucion": {"es_la_persona": "si"}} for i, (t, s) in enumerate(TEXTOS)]
     return {"id": "demo-persona", "relevantes_posts": len(posts), "posts_recientes": posts, "por_confirmar": [], "ficha": {"id": "5b11a82822"},
             "sentimiento": {"positive": 29, "neutral": 14, "negative": 57}, "categorias": [], "query": {"tema": "Persona Demo (datos de prueba)"}}
+
+
+def pruebas_senal():
+    """Índice de sentimiento y alertas: cálculo a mano, muestra chica, post viral, sin terceros y reglas."""
+    P = lambda s, likes=0, tipo="ciudadano", **k: {"sentimiento": s, "likesCount": likes, "tipo_fuente": tipo, "text": f"t {s} {likes}", "url": "u", "time": "2026-11-12T10:00:00+00:00", "user": {"id": f"{s}{likes}{len(k)}"}, **k}
+    # a mano: pos con 50 de interacción pesa 1+50/50=2; neg sin interacción 1; neu 1 -> 50 + 50 x (2-1)/4 = 62.5 -> 63 (Favorable)
+    r = {"posts_recientes": [P("pos", 50), P("neg"), P("neu")]}
+    a = senal.calcular(r)
+    assert a["indice"] == 63 and a["nivel"] == "favorable" and a["preliminar"] and a["confianza"]["etiqueta"] == "Preliminar (3 posts)", a
+    # 6 posts: ya no es preliminar; oficial y afín no entran
+    r = {"posts_recientes": [P("pos"), P("pos"), P("neg"), P("neg"), P("neg"), P("neu"), P("neg", tipo="oficial"), P("pos", tipo="afin")]}
+    b = senal.calcular(r)
+    assert b["indice"] == 42 and not b["preliminar"] and b["nivel"] == "dividido" and b["base"]["posts"] == 6, b
+    # post viral: con tope, un negativo con 1.000.000 de interacciones pesa lo mismo que con 200
+    v1 = senal.calcular({"posts_recientes": [P("pos")] * 5 + [P("neg", 1_000_000)]})
+    v2 = senal.calcular({"posts_recientes": [P("pos")] * 5 + [P("neg", 200)]})
+    assert v1["indice"] == v2["indice"] and v1["negativos_top"][0]["peso"] == 5.0, (v1, v2)
+    # sin terceros: no hay índice
+    n = senal.calcular({"posts_recientes": [P("neg", tipo="oficial"), P("pos", tipo="afin")]})
+    assert n["indice"] is None and n["nivel"] == "sin_datos" and n["confianza"]["vacio"]
+    # comentarios pesan la mitad
+    c = senal.calcular({"posts_recientes": [P("pos")], "comentarios": {"items": [{**P("neg"), "es_comentario": True}]}})
+    assert c["pesos"] == {"pos": 1.0, "neu": 0, "neg": 0.5}, c
+    assert senal.nivel(24)["nivel"] == "critico" and senal.nivel(25)["nivel"] == "adverso" and senal.nivel(60)["nivel"] == "favorable"
+    assert senal.tendencia(70, 60)["direccion"] == "sube" and senal.tendencia(58, 60)["direccion"] == "estable" and senal.tendencia(40, 60)["direccion"] == "baja"
+    # reglas de alertas
+    cfg = alertas.cfg()
+    def it(i, texto, tipo="ciudadano", inter=0, cuenta=None):
+        return {"texto": texto, "url": f"u{i}", "plataforma": "facebook", "tipo_fuente": tipo, "sent": "neg", "inter": inter, "time": f"2026-11-12T10:{i % 60:02d}:00+00:00", "cuenta_hash": cuenta or f"c{i}"}
+    pico = [it(i, f"queja distinta número {i} sobre algo diferente {i * 7}") for i in range(16)]
+    al = alertas.evaluar(pico, 40, 45, [], cfg, 16)
+    assert any(x["tipo"] == "pico_negativos" and x["nivel"] == "critica" and "16 menciones negativas" in x["titulo"] for x in al), al
+    assert not any(x["tipo"] == "pico_negativos" for x in alertas.evaluar(pico[:9], 40, 45, [], cfg, 9))
+    assert not any(x["tipo"] == "pico_negativos" for x in alertas.evaluar(pico[:12], 40, 45, [1, 2, 1, 2], cfg, 12)) is False   # con línea base de 1 a 2 y 12 hoy: sí es pico
+    narr = [it(i, "Puras promesas nunca cumple y no responde a los vecinos de la colonia") for i in range(4)]
+    al = alertas.evaluar(narr, 50, 52, [], cfg, 4)
+    x = next(x for x in al if x["tipo"] == "narrativa_repetida")
+    assert "Patrón consistente con difusión coordinada" in x["que_paso"] and x["clasificacion"]["etiqueta"] == "Por verificar" and x["cifras"]["cuentas"] == 4
+    assert any(x["tipo"] == "muestra_preliminar" and x["nivel"] == "informativa" for x in al)
+    al = alertas.evaluar([it(1, "nota", "medio", 900)], 50, 50, [], cfg, 1)
+    assert any(x["tipo"] == "noticia_negativa" and x["nivel"] == "critica" for x in al)
+    caida = alertas.evaluar(pico[:3], 40, 60, [], cfg, 3)
+    assert any(x["tipo"] == "caida_indice" and x["nivel"] == "critica" for x in caida) and any(x["tipo"] == "caida_indice" and x["nivel"] == "atencion" for x in alertas.evaluar(pico[:3], 50, 60, [], cfg, 3))
+    # antirruido: misma clave no se duplica; atendida no vuelve; pospuesta se oculta una hora
+    ahora = alertas._ahora()
+    g = alertas.registrar([], al, "h1", ahora); assert len(g) == len({x["clave"] for x in al})
+    assert len(alertas.registrar(g, al, "h1", ahora)) == len(g)
+    a0 = next(x for x in g if x["tipo"] == "noticia_negativa")
+    alertas.cambiar(a0, "pospuesta", ahora=ahora); assert not alertas.visible(a0, ahora) and alertas.visible(a0, ahora + __import__("datetime").timedelta(minutes=61))
+    alertas.cambiar(a0, "atendida", "ana"); assert not alertas.visible(a0) and a0["atendida_por"] == "ana"
+    g2 = alertas.registrar(g, al, "h1"); assert next(x for x in g2 if x["id"] == a0["id"])["estado"] == "atendida"
+    # plan base y demostración
+    d = alertas.demo(); pl = alertas.plan_base(d, {"nombre": "Persona Demo"}, {"contenido": {"mejores_dias": [{"clave": "martes"}], "mejores_horas": [{"clave": "19:00"}]},
+          "medidos": [{"nombre": "Creador Local", "estado_medicion": "medido", "tono": "favorable", "ambito": "municipio", "puntaje": 80, "plataformas": [{"plataforma": "instagram"}], "seguidores": 9000, "interaccion_promedio": 120}]})
+    assert d["nivel"] == "critica" and d["titulo"].startswith("Ataque en redes") and pl["plantilla"] and "martes" in pl["piezas"][0]["horario"]
+    assert pl["apoyos"][0]["etiqueta"] == "Sugerido, requiere validación humana" and "normativa electoral" in pl["nota_normativa"] and pl["etiqueta"].startswith("Borrador")
+    # bandejas: categoría, oportunidades (aditivo), demo de 12 alertas
+    ops = alertas.oportunidades([{**it(i, "gracias por la obra", inter=150), "sent": "pos"} for i in range(2)], cfg)
+    assert ops and ops[0]["tipo"] == "oportunidad_positiva" and alertas.normalizar(dict(ops[0]))["categoria"] == "oportunidad" and ops[0]["plataformas"] == ["facebook"]
+    assert alertas.categoria({"tipo": "pico_negativos", "nivel": "critica"}) == "riesgo" and alertas.categoria({"tipo": "muestra_preliminar", "nivel": "informativa"}) == "informacion"
+    db = alertas.demo_bandejas(); cats = [x["categoria"] for x in db]
+    assert len(db) == 12 and cats.count("riesgo") == 5 and cats.count("oportunidad") == 4 and cats.count("informacion") == 3 and {p for x in db for p in x["plataformas"]} == {"facebook", "x", "tiktok", "instagram"}
+    assert all(x["plataformas"] and x["ultima"] for x in alertas.evaluar(pico, 40, 45, [], cfg, 16))   # las reglas existentes siguen igual y ahora traen datos de presentación
+    # alternativas: honestidad (base afín), plantillas por sentimiento, sin IA, una sola petición y no repetir
+    P2 = lambda s, tipo: {"sentimiento": s, "tipo_fuente": tipo, "text": "x", "atribucion": {"es_la_persona": "si"}}
+    afin = {"posts_recientes": [P2("pos", "afin")] * 4 + [P2("pos", "ciudadano")]}
+    assert "mayormente afín" in alternativas.honestidad(afin, "pos") and alternativas.honestidad(afin, "neg") is None
+    assert "pocos posts" in alternativas.honestidad({"posts_recientes": [P2("pos", "ciudadano")] * 2}, "pos")
+    assert alternativas.honestidad({"posts_recientes": [P2("pos", "ciudadano")] * 8}, "pos") is None
+    saved = llm.hay_clave; llm.hay_clave = lambda: False
+    for sent, esperado in (("neg", ["Responder", "Corregir", "Redirigir"]), ("neu", ["Mover hacia lo favorable"])):
+        r_ = alternativas.generar({"tipo": "alerta", "sentimiento": sent, "titulo": "t"}, {}, None)
+        assert r_["plantilla"] and "base" in r_["aviso"] and r_["etiqueta"].startswith("Borrador") and [a["titulo"] for a in r_["alternativas"]][:len(esperado)] == esperado and "normativa electoral" in r_["nota_normativa"]
+    rp = alternativas.generar({"tipo": "medidor", "sentimiento": "pos", "titulo": "Índice alto"}, afin, None)
+    assert rp["alternativas"][0]["titulo"] == "Medir antes de amplificar" and "mayormente afín" in rp["honestidad"]
+    llm.hay_clave = saved
+    gj = llm.generar_json; llamadas_ = []
+    llm.hay_clave = lambda: True
+    llm.generar_json = lambda prompt, **k: (llamadas_.append(1), ({"alternativas": [{"titulo": f"A{i}", "mensaje_central": "m", "formato": "f", "canal": "c", "horario": "h", "borrador": "[DATO A VALIDAR]", "riesgos": ["r"], "no_hacer": ["n"]} for i in range(4)]}, "m-uno"))[1]
+    ri = alternativas.generar({"tipo": "alerta", "sentimiento": "neg", "titulo": "t"}, {}, None)
+    assert len(llamadas_) == 1 and not ri["plantilla"] and len(ri["alternativas"]) == 3 and ri["modelo"] == "m-uno"
+    d_ = Path(__import__("tempfile").mkdtemp()); dir0 = historial.DIR; historial.DIR = d_
+    historial.guardar({**demo_resumen(), "id": "alt-prueba"}, "Tema", "persona", {})
+    n0 = len(llamadas_)
+    a1 = alternativas.obtener_o_generar("alt-prueba", {"tipo": "alerta", "sentimiento": "neg", "titulo": "t"}, lambda e: None)
+    a2 = alternativas.obtener_o_generar("alt-prueba", {"tipo": "alerta", "sentimiento": "neg", "titulo": "t"}, lambda e: None)
+    assert len(llamadas_) == n0 + 1 and a1["clave"] == a2["clave"] and historial.obtener("alt-prueba")["resumen"]["alternativas"][a1["clave"]]["alternativas"]   # guardada y sin repetir
+    historial.DIR = dir0; llm.generar_json = gj; llm.hay_clave = saved
+    print("OK: señal y alertas")
 
 
 def sembrar():
@@ -311,4 +400,4 @@ def pruebas():
 
 
 if __name__ == "__main__":
-    sembrar() if "--sembrar" in sys.argv else pruebas()
+    sembrar() if "--sembrar" in sys.argv else (pruebas(), pruebas_senal())

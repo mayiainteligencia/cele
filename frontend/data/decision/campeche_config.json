@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "territorio": "Campeche",
+  "eleccion": "Gubernatura 2027",
+  "cargo": "Gubernatura",
+  "fecha_jornada": "2027-06-06",
+  "nota": "Escenario de demostración. La meta y el bloque objetivo NO son decisiones del equipo: son DEMO hasta que alguien los edite y los guarde.",
+  "bloque": { "valor": "MC", "origen": "demo" },
+  "bloque_adverso": { "valor": "SHH", "origen": "demo" },
+  "meta": { "tipo": "porcentaje", "valor": 45, "origen": "demo", "unidad": "% de votos válidos" },
+  "supuestos": {
+    "participacion_esperada_pct": { "valor": null, "origen": "supuesto", "nota": "Vacío = la participación de 2024 de cada sección." },
+    "retencion_pct": { "valor": 100, "origen": "supuesto", "nota": "Parte de los votos de 2024 del bloque que se espera conservar." }
+  },
+  "pesos_oportunidad": { "brecha": 0.4, "probabilidad": 0.35, "costo": 0.25, "origen": "supuesto" },
+  "probabilidad": { "competitividad": 0.5, "abstencion": 0.5, "tope_distancia_pp": 30, "origen": "supuesto" },
+  "costo_por_tipo": { "URBANO(A)": 1, "MIXTO(A)": 1.5, "RURAL": 2, "origen": "supuesto", "nota": "Proxy del costo de llegar: las secciones rurales cuestan más. Sin datos de costos reales." }
+}

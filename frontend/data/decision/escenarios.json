@@ -1,0 +1,704 @@
+{
+ "metadata": {
+  "procedencia": "estimacion",
+  "que_es": "Escenarios de Monte Carlo sobre la brecha entre la meta y la base proyectada, por escenario y por municipio.",
+  "fuente": "IEEC — Cómputos distritales, diputaciones locales MR 2024",
+  "fecha_corte": "2024-06",
+  "generado_por": "backend/datalab/pipeline/build_escenarios.py",
+  "fecha_corrida": "2026-11-20T16:04:57.613271+00:00",
+  "semilla": 20270606,
+  "n": 20000,
+  "version_supuestos_fase1": 1,
+  "version_supuestos_escenarios": 1,
+  "validacion": {
+   "estado": "sin_validar",
+   "motivo": "No hay resultados 2021 por sección (frontend/data/electoral/resultados_seccion_2021.json). Sin ellos no se puede comparar el modelo contra una elección real."
+  },
+  "etiqueta": "Sin validar",
+  "demo": true,
+  "campos_demo": [
+   "fase1.bloque",
+   "fase1.bloque_adverso",
+   "fase1.meta",
+   "supuestos_escenarios.escenarios.adverso",
+   "supuestos_escenarios.escenarios.base",
+   "supuestos_escenarios.escenarios.optimista"
+  ],
+  "nota": "Son escenarios con supuestos explícitos, no pronósticos.",
+  "gobernanza": "Solo datos agregados por sección y municipio. Verifica topes de gasto y normativa electoral vigente antes de ejecutar acciones.",
+  "secciones": 541,
+  "bloque": "MC"
+ },
+ "determinista": {
+  "base": 127905.0,
+  "meta": 188149.05,
+  "brecha": 60244.04999999999,
+  "nota": "Corrida sin ruido con los supuestos de la fase 1: coincide con la pantalla Meta y brecha."
+ },
+ "escenarios": {
+  "adverso": {
+   "supuestos": {
+    "participacion_delta_pp": [
+     -4,
+     -2,
+     0
+    ],
+    "retencion_pct": [
+     85,
+     90,
+     95
+    ],
+    "conversion_pct": [
+     0,
+     2,
+     5
+    ]
+   },
+   "sin_intervenciones": {
+    "votos": {
+     "media": 113605.4,
+     "p5": 108517.6,
+     "p50": 113590.5,
+     "p95": 118792.4
+    },
+    "meta": {
+     "media": 182132.7,
+     "p5": 177959.9,
+     "p50": 182165.7,
+     "p95": 186182.4
+    },
+    "brecha": {
+     "media": 68527.3,
+     "p5": 63802.5,
+     "p50": 68526.7,
+     "p95": 73238.2
+    },
+    "intervalo_brecha_90": [
+     63802.5,
+     73238.2
+    ],
+    "prob_cerrar_brecha": 0.0,
+    "municipios": [
+     {
+      "cve_mun": "04003",
+      "nombre": "Carmen",
+      "brecha": {
+       "media": 21670.1,
+       "p5": 20623.1,
+       "p50": 21667.4,
+       "p95": 22722.0
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04004",
+      "nombre": "Champotón",
+      "brecha": {
+       "media": 7666.3,
+       "p5": 7330.6,
+       "p50": 7666.8,
+       "p95": 8001.1
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04002",
+      "nombre": "Campeche",
+      "brecha": {
+       "media": 7507.1,
+       "p5": 5554.5,
+       "p50": 7511.5,
+       "p95": 9438.7
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04006",
+      "nombre": "Hopelchén",
+      "brecha": {
+       "media": 7020.1,
+       "p5": 6791.8,
+       "p50": 7021.8,
+       "p95": 7240.0
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04009",
+      "nombre": "Escárcega",
+      "brecha": {
+       "media": 6236.6,
+       "p5": 5990.6,
+       "p50": 6237.6,
+       "p95": 6478.0
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04010",
+      "nombre": "Calakmul",
+      "brecha": {
+       "media": 4328.9,
+       "p5": 4197.5,
+       "p50": 4329.4,
+       "p95": 4457.5
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04001",
+      "nombre": "Calkiní",
+      "brecha": {
+       "media": 3647.6,
+       "p5": 3385.5,
+       "p50": 3647.1,
+       "p95": 3908.8
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04011",
+      "nombre": "Candelaria",
+      "brecha": {
+       "media": 3189.4,
+       "p5": 2970.8,
+       "p50": 3189.2,
+       "p95": 3408.9
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04012",
+      "nombre": "Seybaplaya",
+      "brecha": {
+       "media": 2829.8,
+       "p5": 2734.9,
+       "p50": 2830.7,
+       "p95": 2920.4
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04008",
+      "nombre": "Tenabo",
+      "brecha": {
+       "media": 1601.9,
+       "p5": 1523.6,
+       "p50": 1602.4,
+       "p95": 1678.3
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04007",
+      "nombre": "Palizada",
+      "brecha": {
+       "media": 1269.1,
+       "p5": 1212.5,
+       "p50": 1269.3,
+       "p95": 1324.8
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04005",
+      "nombre": "Hecelchakán",
+      "brecha": {
+       "media": 858.7,
+       "p5": 602.9,
+       "p50": 858.6,
+       "p95": 1112.2
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04013",
+      "nombre": "Dzitbalché",
+      "brecha": {
+       "media": 648.9,
+       "p5": 524.7,
+       "p50": 649.1,
+       "p95": 772.6
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "sin_municipio",
+      "nombre": "sin_municipio",
+      "brecha": {
+       "media": 52.7,
+       "p5": 35.8,
+       "p50": 52.7,
+       "p95": 69.6
+      },
+      "prob_cerrar_brecha": 0.0
+     }
+    ]
+   },
+   "sensibilidad": [
+    {
+     "supuesto": "retencion_pct",
+     "brecha_con_minimo": 75020.6,
+     "brecha_con_maximo": 62639.8,
+     "oscilacion_votos": 12380.8
+    },
+    {
+     "supuesto": "conversion_pct",
+     "brecha_con_minimo": 70687.8,
+     "brecha_con_maximo": 66043.8,
+     "oscilacion_votos": 4644.0
+    },
+    {
+     "supuesto": "participacion_delta_pp",
+     "brecha_con_minimo": 66543.5,
+     "brecha_con_maximo": 71116.9,
+     "oscilacion_votos": 4573.5
+    }
+   ]
+  },
+  "base": {
+   "supuestos": {
+    "participacion_delta_pp": [
+     -2,
+     0,
+     2
+    ],
+    "retencion_pct": [
+     92,
+     97,
+     100
+    ],
+    "conversion_pct": [
+     3,
+     6,
+     9
+    ]
+   },
+   "sin_intervenciones": {
+    "votos": {
+     "media": 128926.6,
+     "p5": 124025.3,
+     "p50": 128953.6,
+     "p95": 133672.7
+    },
+    "meta": {
+     "media": 188134.1,
+     "p5": 183986.2,
+     "p50": 188135.5,
+     "p95": 192255.9
+    },
+    "brecha": {
+     "media": 59207.5,
+     "p5": 55215.8,
+     "p50": 59122.1,
+     "p95": 63502.5
+    },
+    "intervalo_brecha_90": [
+     55215.8,
+     63502.5
+    ],
+    "prob_cerrar_brecha": 0.0,
+    "municipios": [
+     {
+      "cve_mun": "04003",
+      "nombre": "Carmen",
+      "brecha": {
+       "media": 20233.4,
+       "p5": 19346.8,
+       "p50": 20213.9,
+       "p95": 21177.1
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04004",
+      "nombre": "Champotón",
+      "brecha": {
+       "media": 7148.1,
+       "p5": 6843.4,
+       "p50": 7144.6,
+       "p95": 7465.4
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04006",
+      "nombre": "Hopelchén",
+      "brecha": {
+       "media": 6716.2,
+       "p5": 6475.3,
+       "p50": 6715.8,
+       "p95": 6958.1
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04009",
+      "nombre": "Escárcega",
+      "brecha": {
+       "media": 5940.6,
+       "p5": 5696.7,
+       "p50": 5939.9,
+       "p95": 6186.5
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04010",
+      "nombre": "Calakmul",
+      "brecha": {
+       "media": 4227.4,
+       "p5": 4090.1,
+       "p50": 4227.0,
+       "p95": 4364.0
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04001",
+      "nombre": "Calkiní",
+      "brecha": {
+       "media": 3144.7,
+       "p5": 2934.6,
+       "p50": 3137.9,
+       "p95": 3377.1
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04002",
+      "nombre": "Campeche",
+      "brecha": {
+       "media": 2992.3,
+       "p5": 1420.9,
+       "p50": 2939.3,
+       "p95": 4742.7
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04011",
+      "nombre": "Candelaria",
+      "brecha": {
+       "media": 2798.7,
+       "p5": 2615.9,
+       "p50": 2794.0,
+       "p95": 2997.4
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04012",
+      "nombre": "Seybaplaya",
+      "brecha": {
+       "media": 2692.5,
+       "p5": 2591.7,
+       "p50": 2692.1,
+       "p95": 2794.2
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04008",
+      "nombre": "Tenabo",
+      "brecha": {
+       "media": 1429.9,
+       "p5": 1353.0,
+       "p50": 1429.2,
+       "p95": 1508.6
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04007",
+      "nombre": "Palizada",
+      "brecha": {
+       "media": 1158.6,
+       "p5": 1107.6,
+       "p50": 1157.7,
+       "p95": 1211.8
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04013",
+      "nombre": "Dzitbalché",
+      "brecha": {
+       "media": 359.6,
+       "p5": 258.8,
+       "p50": 356.7,
+       "p95": 471.1
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04005",
+      "nombre": "Hecelchakán",
+      "brecha": {
+       "media": 350.3,
+       "p5": 153.7,
+       "p50": 340.3,
+       "p95": 573.3
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "sin_municipio",
+      "nombre": "sin_municipio",
+      "brecha": {
+       "media": 15.2,
+       "p5": 1.4,
+       "p50": 14.6,
+       "p95": 30.6
+      },
+      "prob_cerrar_brecha": 0.0315
+     }
+    ]
+   },
+   "sensibilidad": [
+    {
+     "supuesto": "retencion_pct",
+     "brecha_con_minimo": 64723.6,
+     "brecha_con_maximo": 54491.2,
+     "oscilacion_votos": 10232.4
+    },
+    {
+     "supuesto": "conversion_pct",
+     "brecha_con_minimo": 61204.8,
+     "brecha_con_maximo": 55451.9,
+     "oscilacion_votos": 5752.9
+    },
+    {
+     "supuesto": "participacion_delta_pp",
+     "brecha_con_minimo": 56448.4,
+     "brecha_con_maximo": 60208.3,
+     "oscilacion_votos": 3759.8
+    }
+   ]
+  },
+  "optimista": {
+   "supuestos": {
+    "participacion_delta_pp": [
+     0,
+     2,
+     4
+    ],
+    "retencion_pct": [
+     97,
+     100,
+     103
+    ],
+    "conversion_pct": [
+     8,
+     12,
+     16
+    ]
+   },
+   "sin_intervenciones": {
+    "votos": {
+     "media": 143869.6,
+     "p5": 139053.1,
+     "p50": 143855.5,
+     "p95": 148687.6
+    },
+    "meta": {
+     "media": 194189.3,
+     "p5": 190045.6,
+     "p50": 194195.2,
+     "p95": 198299.6
+    },
+    "brecha": {
+     "media": 50319.8,
+     "p5": 46451.1,
+     "p50": 50309.2,
+     "p95": 54276.1
+    },
+    "intervalo_brecha_90": [
+     46451.1,
+     54276.1
+    ],
+    "prob_cerrar_brecha": 0.0,
+    "municipios": [
+     {
+      "cve_mun": "04003",
+      "nombre": "Carmen",
+      "brecha": {
+       "media": 19039.6,
+       "p5": 18236.1,
+       "p50": 19033.3,
+       "p95": 19863.5
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04004",
+      "nombre": "Champotón",
+      "brecha": {
+       "media": 6594.3,
+       "p5": 6287.1,
+       "p50": 6593.2,
+       "p95": 6905.0
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04006",
+      "nombre": "Hopelchén",
+      "brecha": {
+       "media": 6212.7,
+       "p5": 5916.3,
+       "p50": 6211.7,
+       "p95": 6509.2
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04009",
+      "nombre": "Escárcega",
+      "brecha": {
+       "media": 5511.9,
+       "p5": 5239.5,
+       "p50": 5510.1,
+       "p95": 5788.1
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04010",
+      "nombre": "Calakmul",
+      "brecha": {
+       "media": 4021.8,
+       "p5": 3861.0,
+       "p50": 4021.1,
+       "p95": 4182.7
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04001",
+      "nombre": "Calkiní",
+      "brecha": {
+       "media": 2727.6,
+       "p5": 2538.5,
+       "p50": 2727.1,
+       "p95": 2921.5
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04012",
+      "nombre": "Seybaplaya",
+      "brecha": {
+       "media": 2467.6,
+       "p5": 2340.8,
+       "p50": 2467.1,
+       "p95": 2594.1
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04011",
+      "nombre": "Candelaria",
+      "brecha": {
+       "media": 2451.2,
+       "p5": 2282.7,
+       "p50": 2450.0,
+       "p95": 2623.7
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04008",
+      "nombre": "Tenabo",
+      "brecha": {
+       "media": 1220.3,
+       "p5": 1129.9,
+       "p50": 1220.3,
+       "p95": 1310.4
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04007",
+      "nombre": "Palizada",
+      "brecha": {
+       "media": 1040.1,
+       "p5": 986.3,
+       "p50": 1040.0,
+       "p95": 1094.7
+      },
+      "prob_cerrar_brecha": 0.0
+     },
+     {
+      "cve_mun": "04013",
+      "nombre": "Dzitbalché",
+      "brecha": {
+       "media": 95.6,
+       "p5": -0.4,
+       "p50": 95.5,
+       "p95": 193.5
+      },
+      "prob_cerrar_brecha": 0.0507
+     },
+     {
+      "cve_mun": "04005",
+      "nombre": "Hecelchakán",
+      "brecha": {
+       "media": -11.9,
+       "p5": -176.1,
+       "p50": -12.3,
+       "p95": 152.3
+      },
+      "prob_cerrar_brecha": 0.5485
+     },
+     {
+      "cve_mun": "sin_municipio",
+      "nombre": "sin_municipio",
+      "brecha": {
+       "media": -18.8,
+       "p5": -31.7,
+       "p50": -18.8,
+       "p95": -5.9
+      },
+      "prob_cerrar_brecha": 0.9955
+     },
+     {
+      "cve_mun": "04002",
+      "nombre": "Campeche",
+      "brecha": {
+       "media": -1032.1,
+       "p5": -2502.1,
+       "p50": -1030.2,
+       "p95": 449.2
+      },
+      "prob_cerrar_brecha": 0.874
+     }
+    ]
+   },
+   "sensibilidad": [
+    {
+     "supuesto": "retencion_pct",
+     "brecha_con_minimo": 54275.4,
+     "brecha_con_maximo": 46355.3,
+     "oscilacion_votos": 7920.1
+    },
+    {
+     "supuesto": "conversion_pct",
+     "brecha_con_minimo": 54270.6,
+     "brecha_con_maximo": 46360.1,
+     "oscilacion_votos": 7910.5
+    },
+    {
+     "supuesto": "participacion_delta_pp",
+     "brecha_con_minimo": 48738.3,
+     "brecha_con_maximo": 51893.1,
+     "oscilacion_votos": 3154.7
+    }
+   ]
+  }
+ },
+ "intervenciones": {
+  "incluidas": [],
+  "excluidas": []
+ }
+}

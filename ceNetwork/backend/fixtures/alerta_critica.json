@@ -1,0 +1,14 @@
+{
+  "clave": "demo", "tipo": "pico_negativos", "nivel": "critica",
+  "titulo": "Ataque en redes: 38 menciones negativas en 3 horas",
+  "que_paso": "Entre las 14:00 y las 17:00 se concentraron 38 menciones negativas de terceros, 12 de ellas con texto casi idéntico. Patrón consistente con difusión coordinada; requiere verificación por una persona.",
+  "desde": "2026-11-18T14:00:00+00:00",
+  "cifras": { "menciones": 38, "cuentas": 14, "indice_antes": 58, "indice_ahora": 37 },
+  "evidencia": [
+    { "texto": "Otra vez los mismos de siempre, puras promesas y ningún resultado en la colonia.", "url": "https://www.facebook.com/ejemplo/posts/101", "plataforma": "facebook", "fuente": "ciudadano", "interacciones": 240 },
+    { "texto": "Nota: cuestionan la obra inconclusa del mercado y piden explicaciones.", "url": "https://www.ejemplo-noticias.mx/nota/obra-mercado", "plataforma": "facebook", "fuente": "medio", "interacciones": 910 },
+    { "texto": "Puras promesas, nunca cumple y no responde a los vecinos.", "url": "https://x.com/ejemplo/status/102", "plataforma": "x", "fuente": "ciudadano", "interacciones": 130 }
+  ],
+  "clasificacion": { "etiqueta": "Por verificar", "lectura": "Posible ataque coordinado o crítica legítima; no se atribuye a ninguna persona ni se afirma que el contenido sea falso." },
+  "detalle": { "regla": "pico_negativos", "umbral": "3.0 desviaciones sobre el promedio y al menos 10 menciones", "z": 4.2 }
+}

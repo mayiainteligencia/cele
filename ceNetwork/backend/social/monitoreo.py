@@ -58,6 +58,19 @@ class _Store:
                 print(f"[monitoreo] No se pudo escribir en Firestore ({exc}); queda en el respaldo local.")
 
 
+    def quitar(self, id: str) -> None:
+        store = self._local()
+        if id in store:
+            del store[id]
+            self._file().write_text(json.dumps(store, ensure_ascii=False), encoding="utf-8")
+        cli = _get_firestore_client()
+        if cli is not None:
+            try:
+                cli.collection(f"monitoreo_{self.nombre}").document(id).delete()
+            except Exception as exc:
+                print(f"[monitoreo] No se pudo borrar en Firestore ({exc}).")
+
+
 PUNTOS, ALERTAS = _Store("puntos"), _Store("alertas")
 
 
@@ -258,6 +271,11 @@ def ejecutar(fichas: List[Dict[str, Any]], before_call) -> Dict[str, Any]:
                 "linea_tiempo": sorted(({"hora": p["time"], "cuenta": p["cuenta"] or "cuenta ciudadana"} for p in g), key=lambda x: x["hora"]),
             }, "narr-" + _hash(sorted(g, key=lambda p: p["texto"])[0]["texto"][:80]) + f"-{ahora.date()}"))
         res["alertas_creadas"] = [a for a in creadas if a]
+        try:   # reglas del medidor (pico de negativos, narrativa, caída del índice): se guardan en la última búsqueda guardada de la ficha
+            from social import alertas as alertas_sc
+            res["alertas_sc"] = [a["titulo"] for a in alertas_sc.evaluar_monitoreo(f, agregados, previos)]
+        except Exception as exc:
+            print(f"[alertas] No se pudieron evaluar en el monitoreo: {exc}")
         corrida.append(res)
     return {"fecha": ahora.isoformat(), "fichas": corrida,
             "costo_total_estimado_usd": round(sum(c.get("costo_estimado_usd", 0) for c in corrida), 3),

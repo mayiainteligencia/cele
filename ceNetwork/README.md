@@ -59,6 +59,15 @@ cp backend/.env.example backend/.env
 ### Igual en ambos modos
 Filtro de fecha (14 días), filtro por tema, clasificación con Gemini (o reglas si falta la key), deduplicación, sentimiento con pysentimiento, separación oficial / afín / medios, endpoints `POST /social/buscar` y `GET /social/buscar/{id}/resumen`, fichas, historial (`backend/.cache/historial/`) y el front.
 
+## Medidor de sentimiento y alertas
+- Franja superior con el índice 0 a 100 (solo terceros no afines: ciudadano y medio, más sus comentarios), tendencia, nivel y centro de alertas. Se calcula en código al abrir una búsqueda guardada; no consulta Apify ni Gemini.
+- Ajustes: `backend/config/sentimiento.json` (pesos, tope por post, umbrales de nivel) y `backend/config/alertas.json` (reglas y umbrales). Una ficha puede traer `alertas_umbrales` propios.
+- Alertas críticas: ventana emergente; atención: banda superior; informativas: solo el centro. El plan de respuesta ("Ver respuesta sugerida") usa una petición a Gemini y se guarda en el historial; sin cuota entrega un plan base por plantillas.
+- Demostración sin gastar créditos: abre `http://localhost:5174/?demo_alerta=critica` (fixture en `backend/fixtures/alerta_critica.json`) o el botón "Ver alerta de demostración" del centro de alertas.
+- Centro de alertas con bandejas (Requiere acción, Oportunidades, Información), filtros en chips, lotes y atajos J, K, E y S. Prueba sin gastar: `?demo_bandejas=1` (12 alertas de ejemplo; `&demo_resumen=0` omite el resumen del día; se puede combinar con `?demo_alerta=critica`).
+- "Proponer alternativa": una petición a Gemini por contexto (medidor, alerta, narrativa, palabras, tema), guardada en el historial; sin cuota, plantillas base.
+- Pruebas: `backend/venv/bin/python backend/tests/test_fase.py`.
+
 ## Problemas comunes
 - **0 resultados**: revisar `FUENTE`, `APIFY_TOKEN` y que haya un lugar elegido en el selector (no hay territorio preseleccionado).
 - **El front no conecta**: backend apagado o `VITE_API_URL` incorrecto; reiniciar `npm run dev` tras cambiar `.env`.
