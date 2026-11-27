@@ -1,4 +1,4 @@
-import { CATEGORIES, VOICE_TYPES, categoryLabel, typeLabel } from '../data/catalogs';
+import { CATEGORIES, VOICE_TYPES, categoryLabel, sdgLabel, typeLabel, urgencyLabel } from '../data/catalogs';
 import { municipalitiesList, statesList } from '../data/geo';
 import { location } from '../state/location';
 import { VOICES_CHANGED, bus } from '../state/events';
@@ -46,7 +46,7 @@ export function mountVoiceForm(root: HTMLElement): void {
 
       <div class="field"><label class="field__label" for="f-contact">Nombre o contacto <span class="opt">(opcional)</span></label>
         <input id="f-contact" name="contact" type="text" maxlength="120" autocomplete="off" aria-describedby="h-contact e-contact">
-        <p class="field__hint" id="h-contact">Déjalo vacío para participar de forma anónima. Si lo escribes, no se muestra públicamente.</p><p class="field__error" id="e-contact" hidden></p></div>
+        <p class="field__hint" id="h-contact">Déjalo vacío para participar de forma anónima. Si lo escribes, se guarda aparte de tu voz y no se muestra ni se usa en ningún análisis.</p><p class="field__error" id="e-contact" hidden></p></div>
 
       <div class="field field--consent">
         <label class="check"><input type="checkbox" id="f-consent" name="consent" required aria-describedby="e-consent"><span>He leído el aviso de privacidad y acepto que mi voz se guarde con su ubicación hasta municipio.</span></label>
@@ -130,7 +130,7 @@ export function mountVoiceForm(root: HTMLElement): void {
       success.hidden = false;
       success.innerHTML = `<div class="success__mark">${icon('check', 28)}</div><h3 class="success__title">Gracias. Tu voz quedó registrada.</h3>
         <p>${typeLabel(saved.type)} sobre ${categoryLabel(saved.category).toLowerCase()} en ${place}.</p><p class="success__quote">“${escapeHtml(saved.title)}”</p>
-        <p class="field__hint">Aparece en el muro de voces sin tu nombre ni tu contacto.</p>
+        <p class="field__hint">Aparece en el muro de voces sin tu nombre ni tu contacto.${saved.analysis ? ` Para el análisis agregado se estimó automáticamente: urgencia ${urgencyLabel(saved.analysis.urgency).toLowerCase()} y ${sdgLabel(saved.analysis.sdg)}. Puede equivocarse.` : ''} <a href="#/metodologia">Cómo se clasifica</a></p>
         <div class="form__actions"><a class="btn btn--primary" href="#voces" id="s-wall">Ver el muro de voces ${icon('arrow', 18)}</a><button class="btn" type="button" id="s-again">Compartir otra voz</button></div>`;
       success.focus();
       success.querySelector('#s-again')!.addEventListener('click', () => { form.reset(); location.reset(); $('c-title').textContent = '0'; $('c-desc').textContent = '0'; success.hidden = true; form.hidden = false; status.textContent = ''; (form.querySelector('input') as HTMLElement).focus(); });

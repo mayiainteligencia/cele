@@ -381,18 +381,18 @@ function initScrollAnimations() {
 const LOGS_AGENTES = [
   { prefix: '[CE-SysHealth]', text: 'Servidores activos (12/12 en línea · 8ms) — Construye en tiempo real la elección...', color: 'var(--status-success)' },
   { prefix: '[CE-SocialPulse]', text: 'Redes sociales en vivo: +47.2K interacciones — Construyendo en tiempo real la elección...', color: 'var(--accent-purple)' },
-  { prefix: '[CE-Oráculo-Voto]', text: 'Estrategias de campo activadas: Nosotros sabemos por quién vas a votar (94.8% certeza)...', color: 'var(--accent-coral)' },
+  { prefix: '[CE-Oráculo-Voto]', text: 'Estrategias de campo activadas: Modelo territorial por sección: estimaciones agregadas, no el voto de cada persona...', color: 'var(--accent-coral)' },
   { prefix: '[CE-Campo-Táctico]', text: '128 brigadas activadas en 13 municipios · Conversión de indecisos en tiempo real...', color: 'var(--accent-warm)' },
   { prefix: '[CE-Grafo-Neural]', text: 'Grafo de conocimiento actualizado: 1,842 nodos y 4,610 relaciones activas...', color: 'var(--accent-cyan)' },
   { prefix: '[CE-Enjambre-Digital]', text: 'Defensa narrativa en TikTok, FB y X · Neutralizando bots adversarios...', color: 'var(--accent-cyan)' },
   { prefix: '[CE-WhatsApp-Territorio]', text: '340 grupos vecinales sincronizados con estrategias de campo...', color: 'var(--status-success)' },
-  { prefix: '[CE-MicroTarget]', text: 'Segmentación por AGEB activa: Sabemos por quién vas a votar en 542 secciones...', color: 'var(--accent-purple)' },
+  { prefix: '[CE-MicroTarget]', text: 'Segmentación por AGEB activa: estimación territorial agregada en 542 secciones...', color: 'var(--accent-purple)' },
 ];
 
 const NOTIFICACIONES_AGENTES = [
   { tipo: 'salud', tag: 'SALUD DEL SISTEMA · SERVIDORES ACTIVOS', titulo: 'Servidores Activos (12/12 Nodos Online)', texto: 'Salud del sistema al 99.98%. Construye en tiempo real la elección integrando redes sociales, campo y grafo de conocimiento.' },
   { tipo: 'redes', tag: 'REDES SOCIALES · TIEMPO REAL', titulo: 'Construye en Tiempo Real la Elección [CE-SocialPulse]', texto: 'TikTok (+412K int.), Facebook (1.8M alcance) e Instagram (74% positivo) impulsando intención de voto hoy en Campeche y Carmen.' },
-  { tipo: 'voto', tag: 'ESTRATEGIAS DE CAMPO ACTIVADAS', titulo: 'Nosotros Sabemos por Quién Vas a Votar [CE-Oráculo-Voto]', texto: 'Estrategias de campo activadas en 542 secciones. Modelo psicográfico y territorial con 94.8% de certeza sobre intención de voto.' },
+  { tipo: 'voto', tag: 'ESTRATEGIAS DE CAMPO ACTIVADAS', titulo: 'Modelo Territorial por Sección [CE-Oráculo-Voto]', texto: 'Estrategias de campo activadas en 542 secciones. Modelo territorial agregado por sección: estimaciones por sección, no el voto de cada persona.' },
   { tipo: 'grafo', tag: 'GRAFO DE CONOCIMIENTO · 12 AGENTES', titulo: 'Grafo de Conocimiento Sincronizado [CE-Grafo-Neural]', texto: 'Agentes en modo muestra conectando tendencias de redes sociales, líderes barriales y conversión de voto por sección.' },
   { tipo: 'campo', tag: 'OPERACIÓN TERRITORIAL ACTIVA', titulo: 'Brigadas y Micro-Targeting [CE-Campo-Táctico]', texto: '128 brigadas y 340 grupos vecinales desplegados en Champotón, Calkiní y Candelaria donde el modelo detectó voto móvil.' }
 ];

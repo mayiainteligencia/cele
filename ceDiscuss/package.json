@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "OídoNacional — herramienta ciudadana para compartir lo que se necesita, por estado y municipio",
+  "description": "México Escucha — plataforma nacional de monitoreo e inteligencia social ciudadana por estado y municipio",
   "scripts": {
     "dev": "vite --port 5175",
     "build": "tsc --noEmit && vite build",

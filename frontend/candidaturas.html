@@ -116,8 +116,8 @@
         <!-- Datos clave -->
         <section class="cand-datos" aria-label="Datos clave de Campeche">
           <div class="cand-dato glass-strong"><span class="cand-dato__l">Población</span><span class="cand-dato__v">928,363</span><span class="cand-dato__n">Censo 2020</span></div>
-          <div class="cand-dato glass-strong"><span class="cand-dato__l">Lista nominal</span><span class="cand-dato__v">702,182</span><span class="cand-dato__n">INE 01 OCT 2026</span></div>
-          <div class="cand-dato glass-strong"><span class="cand-dato__l">Participación previa</span><span class="cand-dato__v">62.85%</span><span class="cand-dato__n">Gubernatura 2021</span></div>
+          <div class="cand-dato glass-strong"><span class="cand-dato__l">Lista nominal</span><span class="cand-dato__v" id="cand-lista">—</span><span class="cand-dato__n">INE 01 OCT 2026</span></div>
+          <div class="cand-dato glass-strong"><span class="cand-dato__l">Participación previa</span><span class="cand-dato__v" id="cand-part">—</span><span class="cand-dato__n">Gubernatura 2021</span></div>
           <div class="cand-dato glass-strong"><span class="cand-dato__l">Gobernadora</span><span class="cand-dato__v" style="font-size:1rem;">Layda Sansores San Román</span><span class="cand-dato__n"><span class="chip chip--morena">MORENA</span></span></div>
         </section>
 
@@ -232,6 +232,11 @@
   <script src="js/app.js"></script>
   <script>
     lucide.createIcons();
+    // Lista nominal y participación: una sola fuente, data/meta/parametros.json (la misma que usa Meta de campaña).
+    fetch('data/meta/parametros.json').then((r) => r.json()).then((j) => {
+      document.getElementById('cand-lista').textContent = j.parametros.lista_nominal.valor.toLocaleString('es-MX');
+      document.getElementById('cand-part').textContent = j.parametros.participacion_pct.valor.toLocaleString('es-MX', { minimumFractionDigits: 2 }) + '%';
+    }).catch((e) => console.error('candidaturas: parámetros', e));
     // Fotos: si el archivo no existe en assets/candidatos/, se queda la inicial.
     document.querySelectorAll('.foto').forEach((f) => {
       const img = f.querySelector('img');

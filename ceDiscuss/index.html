@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2F6B4F">
-  <meta name="description" content="OídoNacional: comparte lo que necesitas en tu estado y municipio. Quejas, proyectos, ideas y necesidades para saber qué necesita la población.">
-  <title>OídoNacional — Lo que México necesita, contado por quienes lo viven</title>
+  <meta name="description" content="México Escucha: plataforma nacional de monitoreo en medios, redes y radio en los 32 estados, e inteligencia social ciudadana.">
+  <title>México Escucha — Monitoreo nacional e inteligencia social ciudadana</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232F6B4F'/%3E%3Ccircle cx='16' cy='14' r='5' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Cpath d='M16 28c-4-4-8-8-8-14' fill='none' stroke='%23E2A62B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -13,22 +13,32 @@
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a class="brand" href="#inicio" aria-label="OídoNacional, inicio"><span class="brand__mark" aria-hidden="true"></span><span>Oído<strong>Nacional</strong></span></a>
-      <nav class="site-nav" aria-label="Secciones">
-        <a href="#como-funciona">Cómo funciona</a><a href="#mapa">Mapa</a><a href="#voces">Voces</a><a href="#cifras">Cifras</a><a href="#privacidad">Privacidad</a>
+      <a class="brand" href="#/monitoreo" aria-label="México Escucha, monitoreo nacional"><span class="brand__mark" aria-hidden="true"></span><span>México<strong>Escucha</strong></span></a>
+      <nav class="site-nav" aria-label="Secciones principales">
+        <a href="#/monitoreo" data-nav="monitoreo">Monitoreo nacional</a>
+        <a href="#/panel" data-nav="panel">Inteligencia social</a>
+        <a href="#/participar" data-nav="landing">Participación y muro</a>
+        <a href="#/metodologia" data-nav="metodologia">Metodología y límites</a>
       </nav>
-      <a class="btn btn--primary btn--sm site-header__cta" href="#compartir">Compartir mi voz</a>
+      <div class="site-header__actions">
+        <a class="btn btn--sm site-header__panel" href="#/monitoreo" data-nav="monitoreo">Monitoreo</a>
+        <a class="btn btn--sm site-header__panel" href="#/panel" data-nav="panel">Panel</a>
+        <a class="btn btn--sm site-header__panel" href="#/participar" data-nav="landing">Voces</a>
+        <a class="btn btn--primary btn--sm site-header__cta" href="#compartir">Compartir mi voz</a>
+      </div>
     </div>
   </header>
 
-  <main id="contenido">
+  <main id="contenido" data-view="monitoreo" tabindex="-1" aria-labelledby="mon-t"><div id="monitoreo-root"></div></main>
+
+  <main data-view="landing" tabindex="-1" hidden>
     <section class="hero" id="inicio" aria-labelledby="hero-t">
       <div class="container hero__grid">
         <div class="hero__copy">
           <p class="eyebrow">Herramienta ciudadana</p>
           <h1 id="hero-t">Lo que México necesita, contado por quienes lo viven.</h1>
           <p class="lead hero__lead">Cuéntanos qué te preocupa, qué te hace falta o qué proyecto mejoraría tu municipio. Juntas, las voces muestran qué necesita la población.</p>
-          <div class="hero__actions"><a class="btn btn--primary btn--lg" href="#compartir">Compartir mi voz</a><a class="link-arrow" href="#voces">Leer lo que dicen otras personas</a></div>
+          <div class="hero__actions"><a class="btn btn--primary btn--lg" href="#compartir">Compartir mi voz</a><a class="btn btn--lg" href="#/monitoreo">Monitoreo nacional</a><a class="link-arrow" href="#voces">Leer lo que dicen otras personas</a></div>
         </div>
         <aside class="hero__index" aria-label="Qué puedes compartir">
           <p class="hero__index-title">Puedes compartir</p>
@@ -95,7 +105,7 @@
 
     <section class="section" id="cifras" aria-labelledby="cifras-t">
       <div class="container">
-        <header class="section__head"><p class="eyebrow">En conjunto</p><h2 id="cifras-t">Qué se está diciendo</h2></header>
+        <header class="section__head"><p class="eyebrow">En conjunto</p><h2 id="cifras-t">Qué se está diciendo</h2><p class="lead">Solo cuentan voces reales; las de ejemplo no. <a href="#/panel">Ver el panel de inteligencia social</a> o explorar el <a href="#/monitoreo">Monitoreo nacional de medios y redes</a>.</p></header>
         <div class="stats" id="stats" aria-live="polite"></div>
       </div>
     </section>
@@ -106,23 +116,25 @@
         <div class="privacy">
           <div class="privacy__col"><h3>Lo que guardamos</h3>
             <ul class="ticks ticks--yes">
-              <li>El tipo y la categoría de tu voz.</li><li>El título y la descripción que escribes.</li><li>Tu estado y tu municipio, nada más fino que eso.</li><li>La fecha en que la compartes.</li><li>Tu nombre o contacto, solo si decides escribirlo. No se muestra públicamente.</li>
+              <li>El tipo y la categoría de tu voz.</li><li>El título y la descripción que escribes.</li><li>Tu estado y tu municipio, nada más fino que eso.</li><li>La fecha en que la compartes.</li><li>Una clasificación automática de tu voz (tema, urgencia y ODS) para el análisis agregado.</li><li>Tu nombre o contacto, solo si decides escribirlo. Se guarda aparte de tu voz, no se muestra y no entra a ningún análisis.</li>
             </ul></div>
           <div class="privacy__col"><h3>Lo que no guardamos</h3>
             <ul class="ticks ticks--no">
               <li>Tu dirección, ni calle, ni número, ni coordenadas.</li><li>Tu dirección IP.</li><li>Tu ubicación del teléfono: la eliges tú en el mapa o en las listas.</li><li>Cookies de seguimiento o publicidad.</li>
             </ul></div>
         </div>
-        <p class="privacy__note"><strong>Tu voz se publica sin tu nombre ni tu contacto.</strong> Evita escribir datos personales de otras personas en tu descripción.</p>
+        <p class="privacy__note"><strong>Tu voz se publica sin tu nombre ni tu contacto.</strong> Evita escribir datos personales de otras personas en tu descripción. <a href="#/metodologia">Metodología y límites</a>, incluido cómo pedir el borrado de tus voces.</p>
       </div>
     </section>
   </main>
+  <main data-view="panel" tabindex="-1" hidden aria-labelledby="panel-t"><div id="panel-root"></div></main>
+  <main data-view="metodologia" tabindex="-1" hidden><div id="metodologia-root"></div></main>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p class="brand brand--footer"><span class="brand__mark" aria-hidden="true"></span><span>Oído<strong>Nacional</strong></span></p>
-      <p class="site-footer__text">Un espacio ciudadano para que se sepa qué necesita la población. Sin cuentas, sin rastreo.</p>
-      <nav aria-label="Pie de página"><a href="#privacidad">Privacidad</a><a href="#como-funciona">Cómo funciona</a><a href="#inicio">Volver arriba</a></nav>
+      <p class="brand brand--footer"><span class="brand__mark" aria-hidden="true"></span><span>México<strong>Escucha</strong></span></p>
+      <p class="site-footer__text">Monitoreo nacional y espacio ciudadano para saber qué necesita la población. Sin cuentas, sin rastreo.</p>
+      <nav aria-label="Pie de página"><a href="#/monitoreo">Monitoreo nacional</a><a href="#/panel">Inteligencia social</a><a href="#/participar">Participación y muro</a><a href="#privacidad">Privacidad</a><a href="#/metodologia">Metodología y límites</a></nav>
     </div>
   </footer>
 

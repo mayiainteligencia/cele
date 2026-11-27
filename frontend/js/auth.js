@@ -57,6 +57,7 @@ const NAV = [
       { href: 'riesgos.html',      page: 'riesgos',      label: 'Grafo y riesgos', icon: 'network',   i18n: 'sub.grafo_riesgos' },
       { href: 'encuestas.html',    page: 'encuestas',    label: 'Encuestas',    icon: 'bar-chart-3',  i18n: 'sub.encuestas' },
       { href: 'discursos.html',    page: 'discursos',    label: 'Discursos',    icon: 'message-square-text', i18n: 'sub.discursos' },
+      { href: 'meta.html',         page: 'meta',         label: 'Meta de campaña', icon: 'flag',      i18n: 'sub.meta' },
     ],
   },
   {
@@ -183,7 +184,7 @@ function renderSubnav() {
    12 agentes autónomos simulados que alimentan
    las notificaciones emergentes, la salud del
    sistema ('Servidores activos'), las estrategias
-   de campo ('Nosotros sabemos por quién vas a votar'),
+   de campo ('Modelo territorial por sección: estimaciones agregadas, no el voto de cada persona'),
    el pulso de redes sociales ('Construye en tiempo
    real la elección') y los grafos de conocimiento.
    ════════════════════════════════════════════ */
@@ -228,11 +229,11 @@ const CE_AGENTES_MUESTRA = [
     color: 'var(--accent-coral)',
     servidor: 'SRV-CAM-03 · Motor Bayesiano',
     latencia: '11 ms',
-    precision: '94.8% Certeza',
-    estado: 'Sabemos por quién vas a votar',
-    rol: 'Cruce multi-variable (demografía INEGI + huella digital + histórico seccional) para inferir afinidad electoral hiper-local.',
-    accionVivo: 'Modelo predictivo activo en 542 secciones: Nosotros sabemos por quién vas a votar (94.8% certeza estimada).',
-    nodosGrafo: ['Oráculo: Sabemos por quién vas a votar', 'Padrón 542 Secciones', 'Micro-Targeting AGEB']
+    precision: '542 Secciones',
+    estado: 'Modelo territorial por sección',
+    rol: 'Cruce de demografía INEGI e histórico seccional para estimar resultados agregados por sección.',
+    accionVivo: 'Modelo territorial activo en 542 secciones: estimaciones agregadas, no el voto de cada persona.',
+    nodosGrafo: ['Oráculo: Modelo territorial por sección', 'Padrón 542 Secciones', 'Micro-Targeting AGEB']
   },
   {
     id: 'ag-campo',
@@ -297,7 +298,7 @@ const CE_AGENTES_MUESTRA = [
   {
     id: 'ag-microtarget',
     codigo: 'CE-MicroTarget',
-    nombre: 'Segmentación Psicográfica por Colonia',
+    nombre: 'Segmentación Territorial por Colonia',
     categoria: 'voto',
     icono: 'target',
     color: 'var(--accent-purple)',
@@ -307,7 +308,7 @@ const CE_AGENTES_MUESTRA = [
     estado: 'Micro-Segmentación Activa',
     rol: 'Adapta el mensaje de campaña para cada segmento demográfico y socioeconómico sabiendo de antemano su inclinación de voto.',
     accionVivo: 'Segmentación activa: Jóvenes 18-29 en Escárcega y Campeche reciben narrativa de empleo e innovación.',
-    nodosGrafo: ['Micro-Targeting AGEB', 'Oráculo: Sabemos por quién vas a votar', 'Instagram Reels (74% Pos)']
+    nodosGrafo: ['Micro-Targeting AGEB', 'Oráculo: Modelo territorial por sección', 'Instagram Reels (74% Pos)']
   },
   {
     id: 'ag-monitorsol',
@@ -367,7 +368,7 @@ const CE_AGENTES_MUESTRA = [
     estado: 'Construyendo la Elección',
     rol: 'Sintetiza la salud del sistema, las redes sociales, las estrategias de campo y los grafos de conocimiento para la toma de decisiones.',
     accionVivo: 'Escenario estatal favorable: 100,000 simulaciones Monte Carlo + escucha social en tiempo real.',
-    nodosGrafo: ['Núcleo Cerebro Electoral', 'Oráculo: Sabemos por quién vas a votar', 'Estrategias de Campo Activadas']
+    nodosGrafo: ['Núcleo Cerebro Electoral', 'Oráculo: Modelo territorial por sección', 'Estrategias de Campo Activadas']
   }
 ];
 
@@ -403,8 +404,8 @@ const CE_ALERTAS_EMERGENTES = [
   {
     tipo: 'voto',
     tag: 'ESTRATEGIAS DE CAMPO ACTIVADAS',
-    titulo: 'Nosotros Sabemos por Quién Vas a Votar',
-    texto: 'Estrategias de campo activadas en las 542 secciones. Cruce psicográfico de redes + territorio completado con 94.8% de certeza en intención de voto.',
+    titulo: 'Modelo Territorial por Sección',
+    texto: 'Estrategias de campo activadas en las 542 secciones. Modelo territorial agregado por sección completado, sin perfiles individuales.',
     agente: 'CE-Oráculo-Voto · Modo Muestra',
     enlace: 'riesgos.html',
     enlaceTexto: 'Ver en el Grafo'
@@ -431,7 +432,7 @@ const CE_ALERTAS_EMERGENTES = [
     tipo: 'redes',
     tag: 'TIKTOK & REELS · MICRO-TARGETING',
     titulo: 'Construye en Tiempo Real la Elección — Viralidad',
-    texto: 'Pico de +4.2pp en sentimiento favorable tras despliegue de micro-narrativas segmentadas por AGEB. Nosotros sabemos por quién vas a votar.',
+    texto: 'Pico de +4.2pp en sentimiento favorable tras despliegue de micro-narrativas segmentadas por AGEB. Modelo territorial por sección: estimaciones agregadas, no el voto de cada persona.',
     agente: 'CE-MicroTarget · Modo Muestra',
     enlace: 'alertas.html',
     enlaceTexto: 'Tablero de Alertas'
@@ -470,7 +471,7 @@ function renderAuthPill() {
       </button>
       <a href="riesgos.html" class="ce-hud-pill ce-hud-pill--voto" title="Estrategias de campo activadas y Grafo de Conocimiento">
         <span class="ce-dot-coral"></span>
-        <span>Estrategias activadas · Sabemos por quién vas a votar</span>
+        <span>Estrategias activadas · Modelo territorial por sección</span>
       </a>
     </div>
   `;
@@ -511,7 +512,7 @@ function ensureCEDrawer() {
         <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-heading);">542 Secciones</span>
       </div>
       <div style="font-size:0.76rem; color:var(--text-body); line-height:1.4;">
-        <strong>Nosotros sabemos por quién vas a votar:</strong> Micro-targeting psicográfico y territorial activo con 94.8% de certeza bayesiana en los 13 municipios.
+        <strong>Modelo territorial por sección: estimaciones agregadas, no el voto de cada persona:</strong> estimaciones agregadas por sección y municipio en los 13 municipios, sin perfiles individuales.
       </div>
     </div>
 
@@ -688,7 +689,7 @@ function initEmergingAlertsOnOpen() {
   }, 2200);
 
   setTimeout(() => {
-    toast(CE_ALERTAS_EMERGENTES[2]); // Estrategias de campo: Nosotros sabemos por quién vas a votar
+    toast(CE_ALERTAS_EMERGENTES[2]); // Estrategias de campo: Modelo territorial por sección: estimaciones agregadas, no el voto de cada persona
   }, 4800);
 
   _ceAlertIdx = 3;
@@ -734,10 +735,10 @@ const NODOS_GRAFO_CE = [
   },
   // Oráculo y Estrategias de Campo
   {
-    id: 'oraculo', label: 'Sabemos por Quién Vas a Votar', sub: 'Oráculo Predictivo · 94.8% Certeza',
+    id: 'oraculo', label: 'Modelo Territorial por Sección', sub: 'Estimación agregada por sección',
     cat: 'voto', x: 0.78, y: 0.24, r: 22,
-    metrica: '94.8% Precisión · 542 Secciones',
-    detalle: 'Nosotros sabemos por quién vas a votar: Modelo de inferencia psicográfica y territorial que cruza comportamiento en redes sociales, histórico de casilla y demografía por AGEB.',
+    metrica: '542 Secciones · estimación agregada',
+    detalle: 'Estimaciones agregadas, no el voto de cada persona: cruza el histórico de casilla y la demografía por AGEB para estimar resultados agregados, sin identificar a ninguna persona.',
     agente: 'CE-Oráculo-Voto'
   },
   {
@@ -748,7 +749,7 @@ const NODOS_GRAFO_CE = [
     agente: 'CE-Campo-Táctico'
   },
   {
-    id: 'micro', label: 'Micro-Targeting por AGEB', sub: 'Segmentación Psicográfica',
+    id: 'micro', label: 'Micro-Targeting por AGEB', sub: 'Segmentación Territorial',
     cat: 'voto', x: 0.66, y: 0.16, r: 16,
     metrica: '2,274 Sitios · 13 Municipios',
     detalle: 'Personalización de narrativa por colonia y rango de edad sabiendo qué tema mueve a cada elector.',
@@ -859,8 +860,8 @@ function montarGrafoConocimiento() {
         <span class="ce-dot-coral" style="margin-top:5px;"></span>
         <div>
           <div style="font-size:0.68rem; font-family:var(--font-mono); text-transform:uppercase; color:var(--accent-coral); font-weight:700;">Estrategias de Campo Activadas</div>
-          <strong style="font-size:0.95rem; color:var(--text-heading);">Nosotros Sabemos por Quién Vas a Votar</strong>
-          <div style="font-size:0.76rem; color:var(--text-body); margin-top:2px;">94.8% certeza predictiva en 542 secciones · 128 brigadas territoriales activas.</div>
+          <strong style="font-size:0.95rem; color:var(--text-heading);">Modelo Territorial por Sección</strong>
+          <div style="font-size:0.76rem; color:var(--text-body); margin-top:2px;">Estimaciones agregadas en 542 secciones · 128 brigadas territoriales activas.</div>
         </div>
       </div>
     </div>
@@ -874,7 +875,7 @@ function montarGrafoConocimiento() {
           <div class="ce-kg-filters" id="ce-kg-filters">
             <button type="button" class="ce-kg-filter-btn ce-kg-filter-btn--active" data-cat="todos">Todos los Nodos (15)</button>
             <button type="button" class="ce-kg-filter-btn" data-cat="redes">Redes Sociales</button>
-            <button type="button" class="ce-kg-filter-btn" data-cat="voto">Sabemos por Quién Vas a Votar</button>
+            <button type="button" class="ce-kg-filter-btn" data-cat="voto">Modelo Territorial por Sección</button>
             <button type="button" class="ce-kg-filter-btn" data-cat="campo">Estrategias de Campo</button>
             <button type="button" class="ce-kg-filter-btn" data-cat="salud">Servidores Activos</button>
             <button type="button" class="ce-kg-filter-btn" data-cat="agentes">Agentes Fake (Muestra)</button>
@@ -888,7 +889,7 @@ function montarGrafoConocimiento() {
           <div class="ce-kg-legend">
             <span class="ce-kg-legend-item"><span class="ce-kg-legend-dot" style="background:var(--status-success);"></span>Servidores Activos / Salud</span>
             <span class="ce-kg-legend-item"><span class="ce-kg-legend-dot" style="background:var(--accent-purple);"></span>Redes Sociales (Tiempo Real)</span>
-            <span class="ce-kg-legend-item"><span class="ce-kg-legend-dot" style="background:var(--accent-coral);"></span>Oráculo: Sabemos por quién vas a votar</span>
+            <span class="ce-kg-legend-item"><span class="ce-kg-legend-dot" style="background:var(--accent-coral);"></span>Oráculo: Modelo territorial por sección</span>
             <span class="ce-kg-legend-item"><span class="ce-kg-legend-dot" style="background:var(--accent-warm);"></span>Estrategias de Campo</span>
             <span class="ce-kg-legend-item"><span class="ce-kg-legend-dot" style="background:var(--accent-cyan);"></span>Agentes IA (Modo Muestra)</span>
           </div>

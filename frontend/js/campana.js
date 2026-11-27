@@ -141,11 +141,11 @@ const DATA_CAMPANA = {
   feed: [
     { agente: 'CE-SysHealth',   accion: 'Servidores activos (12/12 en línea · 8ms) — Construye en tiempo real la elección', icon: 'server', time: 'ahora' },
     { agente: 'CE-SocialPulse', accion: 'Redes sociales en vivo (+47.2K int.): Construyendo en tiempo real la elección', icon: 'share-2', time: '1 min' },
-    { agente: 'CE-Oráculo-Voto',accion: 'Estrategias de campo activadas: Nosotros sabemos por quién vas a votar (94.8%)', icon: 'scan-eye', time: '2 min' },
+    { agente: 'CE-Oráculo-Voto',accion: 'Estrategias de campo activadas: Modelo territorial por sección: estimaciones agregadas, no el voto de cada persona', icon: 'scan-eye', time: '2 min' },
     { agente: 'CE-Campo-Táctico',accion: '128 brigadas activadas en territorio · Conversión de indecisos en vivo', icon: 'compass', time: '4 min' },
     { agente: 'CE-Grafo-Neural',accion: 'Grafo de conocimiento sincronizado: 1,842 nodos y 4,610 relaciones', icon: 'network', time: '6 min' },
     { agente: 'CE-Enjambre',    accion: 'Neutralizado ataque de bots en X · Sentimiento +4.2pp en Carmen', icon: 'shield-alert', time: '9 min' },
-    { agente: 'CE-MicroTarget', accion: 'Segmentación AGEB: Sabemos por quién vas a votar en 542 secciones', icon: 'target', time: '12 min' },
+    { agente: 'CE-MicroTarget', accion: 'Segmentación AGEB: estimación territorial agregada en 542 secciones', icon: 'target', time: '12 min' },
     { agente: 'CE-WhatsApp',    accion: '340 grupos vecinales activados con narrativa hiper-local', icon: 'message-circle', time: '15 min' },
   ]
 };
@@ -496,8 +496,8 @@ function initAlerts() {
       agente: 'CE-SysHealth'
     },
     {
-      titulo: 'Estrategias de Campo: Nosotros Sabemos por Quién Vas a Votar',
-      detalle: 'Cruce psicográfico y territorial activo en 542 secciones (94.8% certeza). 128 brigadas en calle.',
+      titulo: 'Estrategias de Campo: Modelo Territorial por Sección',
+      detalle: 'Modelo territorial agregado activo en 542 secciones, sin perfiles individuales. 128 brigadas en calle.',
       severidad: 'critica',
       icon: 'scan-eye',
       color: 'var(--accent-coral)',

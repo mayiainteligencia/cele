@@ -1,4 +1,4 @@
-/* Tokens de diseño de OídoNacional. Paleta: verde (principal, confianza), rosa mexicano apagado (acento cálido), ámbar (resaltado), neutros cálidos.
+/* Tokens de diseño de México Escucha. Paleta: verde (principal, confianza), rosa mexicano apagado (acento cálido), ámbar (resaltado), neutros cálidos.
    Contrastes comprobados contra AA: texto #2A251F sobre #FAF6EF 14:1; verde #2F6B4F con blanco 6.3:1; rosa #B23F63 con blanco 5.6:1; #675D50 sobre #FAF6EF 5.9:1. */
 :root {
   --color-bg: #FAF6EF;
@@ -32,6 +32,8 @@
   --map-level-1: #F6E2A8;
   --map-level-2: #EDC768;
   --map-level-3: #E0A526;
+  /* Mapa de calor del panel: de "sin dato suficiente" (0) a más alto (5) */
+  --heat-0: #E3DBC9; --heat-1: #D4E7D9; --heat-2: #A6CFB3; --heat-3: #6EAE85; --heat-4: #3F8A61; --heat-5: #245640;
 
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 

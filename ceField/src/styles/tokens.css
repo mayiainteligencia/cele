@@ -1,0 +1,46 @@
+/* Tokens de ceField: los mismos del tema oscuro verde/cian de ceNetwork (src/styles/network.css). */
+:root {
+  --bg-base: #04070d;
+  --bg-elevated: #070d17;
+  --surface: #0a1220;
+  --surface-hover: #101c2c;
+  --border: rgba(148, 210, 194, 0.16);
+  --border-bright: rgba(52, 245, 181, 0.4);
+
+  --accent-mint: #6ee7b7;
+  --accent-mint-dim: rgba(110, 231, 183, 0.15);
+  --accent-cyan: #22d3ee;
+  --accent-cyan-dim: rgba(34, 211, 238, 0.13);
+  --warn: #f59e0b;
+  --danger: #f43f5e;
+
+  --text-primary: #f1f8f6;
+  --text-secondary: #b3c7c0;
+  --text-muted: #7f9890;
+  --text-on-accent: #02130c;
+
+  /* Cobertura (mapa y leyenda) */
+  --cov-none: #26333f;
+  --cov-none-line: #5b7384;
+  --cov-partial: #22d3ee;
+  --cov-done: #34f5b5;
+
+  --map-bg: #03060c;
+  --map-land: #0f1c2a;
+  --map-land-hover: #16283a;
+  --map-line: #3a5a6e;
+  --map-mexico: #0f3d3a;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 13px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --tap: 52px;
+  --nav-h: 64px;
+}

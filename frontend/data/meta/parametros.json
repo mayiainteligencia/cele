@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "nota": "Única tabla de supuestos de Meta de campaña. Valor null = sin capturar: el cálculo que lo necesita muestra '—'. Los cambios que haga el equipo en pantalla se guardan en el navegador y no tocan este archivo.",
+  "parametros": {
+    "lista_nominal": { "valor": 702182, "origen": "dato", "unidad": "electores", "nota": "Lista nominal vigente, INE 1 oct 2026 (la misma cifra de la pestaña Candidaturas). Las proporciones por sección salen de los resultados 2024 y se escalan a este total." },
+    "participacion_pct": { "valor": 62.85, "origen": "dato", "unidad": "%", "nota": "Participación de la gubernatura 2021, el mismo tipo de elección (la misma cifra de la pestaña Candidaturas)." },
+    "participacion_2024": { "valor": false, "origen": "supuesto", "unidad": "sí/no", "nota": "Si está activo, cada sección usa su propia participación de 2024 en lugar de la estatal." },
+    "margen_pp": { "valor": null, "origen": "supuesto", "unidad": "pp de los votantes esperados", "nota": "Colchón sobre el rival. Sin capturar se usa 0 y la pantalla lo avisa." },
+    "sesgo_pp": { "valor": null, "origen": "calculo", "unidad": "pp", "nota": "Sesgo de Demoscopia contra 2024, estimado: mezcla sesgo y cambio de opinión (2024 fue de diputaciones locales y la encuesta es de gubernatura). Vacío = diferencia entre la encuesta y el resultado 2024 del bloque propio (encuestas_2026.json, distancia_a_2024). Positivo = la encuesta sobrestima." },
+    "rep_por_casilla": { "valor": 1, "origen": "junta 26/11, aproximado", "unidad": "personas" },
+    "pago_rep_min": { "valor": 2000, "origen": "junta 26/11, aproximado", "unidad": "MXN por día" },
+    "pago_rep_max": { "valor": 4000, "origen": "junta 26/11, aproximado", "unidad": "MXN por día" },
+    "personas_estructura": { "valor": null, "origen": "supuesto", "unidad": "personas", "nota": "Coordinadores y brigadistas. Solo estructura, nunca pago a votantes." },
+    "pago_estructura": { "valor": null, "origen": "supuesto", "unidad": "MXN por persona por día" },
+    "dias_estructura": { "valor": null, "origen": "supuesto", "unidad": "días" },
+    "transporte_incluir": { "valor": false, "origen": "supuesto", "unidad": "sí/no", "nota": "Transporte el día de la elección. Apagado hasta que el abogado de la campaña decida si entra." },
+    "transporte_monto": { "valor": null, "origen": "supuesto", "unidad": "MXN" }
+  },
+  "escenarios": {
+    "base": { "nota": "Parámetros tal cual están en la tabla.", "cambios": {} },
+    "optimista": { "nota": "Supuesto sin respaldo de datos: participación 3 pp arriba.", "cambios": { "participacion_pct": 65.85 } },
+    "pesimista": { "nota": "Supuesto sin respaldo de datos: participación 3 pp abajo.", "cambios": { "participacion_pct": 59.85 } }
+  }
+}
