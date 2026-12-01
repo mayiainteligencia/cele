@@ -1,0 +1,1244 @@
+/* ============================================================
+   CEREBRO ELECTORAL — SALAS DE COORDINACIÓN (REUTILIZABLE)
+   ============================================================
+   Hoja compartida por las 12 Salas y por el Hub en ecosistema.html.
+   100% basada en tokens de css/colors.css (cero colores literales).
+   Enfoque UX/UI: jerarquía limpia, lectura cómoda y sin saturación.
+   ============================================================ */
+
+body[data-page="sala"],
+body[data-page="sala"] *,
+body[data-page="sala"] *::before,
+body[data-page="sala"] *::after,
+.hub-section,
+.hub-section *,
+.hub-section *::before,
+.hub-section *::after {
+  box-sizing: border-box;
+}
+
+body[data-page="sala"] {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--sala-bg);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 15% 0%, var(--sala-bg-glow), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 88% 8%, var(--sala-bg-glow-2), transparent 70%);
+  color: var(--sala-text-body);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+body[data-page="sala"] .sidebar {
+  top: var(--space-lg);
+  bottom: var(--space-lg);
+}
+
+main.sala-main {
+  margin-left: calc(var(--sidebar-width) + var(--space-lg));
+  padding: 72px clamp(16px, 2.4vw, 32px) 56px;
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@media (max-width: 1024px) {
+  body[data-page="sala"] .sidebar {
+    top: auto;
+    bottom: var(--space-sm);
+  }
+
+  main.sala-main {
+    margin-left: 0;
+    padding: 88px 14px calc(var(--sidebar-width-mobile) + 44px);
+  }
+}
+
+@media (max-width: 599px) {
+  main.sala-main {
+    padding-top: 108px;
+  }
+}
+
+.sala-shell {
+  width: 100%;
+  max-width: 1580px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+/* ── Barra superior de navegación y control ── */
+.sala-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--velo-08);
+}
+
+.sala-topbar__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  min-width: 0;
+}
+
+.sala-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--sala-surface);
+  border: 1px solid var(--sala-border);
+  color: var(--sala-text-title);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.sala-back:hover {
+  border-color: var(--sala-border-hover);
+  background: var(--sala-surface-hover);
+}
+
+.sala-switcher {
+  min-height: 38px;
+  max-width: 100%;
+  padding: 0 32px 0 12px;
+  border-radius: 10px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+  color: var(--sala-text-body);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sala-switcher:focus-visible,
+.sala-search__input:focus-visible,
+.sala-card__select:focus-visible,
+.sala-switch:focus-visible,
+.sala-card__cta:focus-visible,
+.sala-view-btn:focus-visible,
+.hub-card:focus-visible {
+  outline: 2px solid var(--sala-accent-bright);
+  outline-offset: 2px;
+}
+
+.sala-topbar__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 280px;
+  justify-content: flex-end;
+}
+
+.sala-search {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 340px;
+}
+
+.sala-search__icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: var(--sala-text-muted);
+  pointer-events: none;
+}
+
+.sala-search__input {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 12px 0 34px;
+  border-radius: 10px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+  color: var(--sala-text-title);
+  font-family: inherit;
+  font-size: 0.84rem;
+}
+
+.sala-search__input::placeholder {
+  color: var(--sala-text-muted);
+}
+
+.sala-view-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+  gap: 2px;
+}
+
+.sala-view-btn {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--sala-text-muted);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.sala-view-btn[aria-pressed="true"] {
+  background: var(--sala-accent-soft);
+  color: var(--sala-accent-bright);
+}
+
+/* ── Encabezado de la Sala ── */
+.sala-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 22px;
+}
+
+.sala-header > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sala-header__eyebrow {
+  margin: 0 0 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sala-accent);
+}
+
+.sala-header__title {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.25rem, 2.6vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  color: var(--sala-text-title);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.sala-header__desc {
+  margin: 8px 0 0;
+  max-width: 56rem;
+  font-size: 0.9rem;
+  color: var(--sala-text-muted);
+}
+
+.sala-header__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sala-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--sala-surface);
+  border: 1px solid var(--sala-recess-border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--sala-text-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.sala-stat-pill strong {
+  color: var(--sala-accent-bright);
+}
+
+/* ── Cuadrícula de módulos (5x3 en escritorio amplio, fluida hasta 320px) ── */
+.sala-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 600px) {
+  .sala-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .sala-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1240px) {
+  .sala-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1480px) {
+  .sala-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ── Tarjeta reutilizable de módulo ── */
+.sala-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 15px;
+  border-radius: 16px;
+  background: var(--sala-surface);
+  border: 1px solid var(--sala-border);
+  box-shadow: var(--sala-glow);
+  overflow: hidden;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.sala-card:hover {
+  border-color: var(--sala-border-hover);
+  background: var(--sala-surface-hover);
+  box-shadow: var(--sala-glow-hover);
+  transform: translateY(-2px);
+}
+
+/* Ornamento sutil de barras de señal (fiel al mockup sin saturar el texto) */
+.sala-card__bars {
+  position: absolute;
+  top: 42px;
+  right: 12px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 44px;
+  opacity: 0.24;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.sala-card:hover .sala-card__bars {
+  opacity: 0.48;
+}
+
+.sala-card__bars i {
+  display: block;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--sala-accent-bright), transparent);
+}
+
+.sala-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.sala-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--sala-border);
+  background: var(--sala-accent-soft);
+  font-family: 'Space Grotesk', 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--sala-accent-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.sala-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--sala-recess-border);
+  background: var(--sala-recess);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sala-text-title);
+}
+
+.sala-card__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sala-accent-bright);
+  box-shadow: 0 0 8px var(--sala-accent);
+}
+
+.sala-card__title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding-right: 46px;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sala-text-title);
+}
+
+.sala-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sala-card__title a:hover {
+  color: var(--sala-accent-bright);
+}
+
+.sala-card__sub {
+  position: relative;
+  z-index: 1;
+  margin: -6px 0 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--sala-text-muted);
+}
+
+/* Bloques internos: Pregunta y Metodología */
+.sala-field {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sala-field__label {
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--sala-text-muted);
+}
+
+.sala-question {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+  font-size: 0.78rem;
+  line-height: 1.32;
+  color: var(--sala-text-body);
+}
+
+.sala-question svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  color: var(--sala-accent);
+}
+
+/* Tira reutilizable de 3 KPIs (para salas con métricas directas como AI Juvenil) */
+.sala-kpis {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 9px 8px;
+  border-radius: 10px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+}
+
+.sala-kpi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sala-kpi__label {
+  font-size: 0.62rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--sala-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.sala-kpi__val {
+  font-family: 'Space Grotesk', 'JetBrains Mono', monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--sala-text-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.sala-kpi__val--delta {
+  color: var(--sala-accent-bright);
+}
+
+/* Mini-widgets reutilizables: flujo, certificaciones (ISO) y barras de KPI */
+.sala-flow {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+}
+
+.sala-flow__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  background: var(--sala-accent-soft);
+  border: 1px solid var(--sala-recess-border);
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--sala-text-title);
+}
+
+.sala-flow__idx {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--sala-accent-bright);
+}
+
+.sala-certs {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.sala-cert {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 9px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+}
+
+.sala-cert__code {
+  font-family: 'Space Grotesk', 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--sala-accent-bright);
+}
+
+.sala-cert__name {
+  font-size: 0.67rem;
+  line-height: 1.2;
+  color: var(--sala-text-body);
+}
+
+.sala-bars {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sala-bar-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 8px;
+  align-items: center;
+  font-size: 0.73rem;
+}
+
+.sala-bar-item__label {
+  color: var(--sala-text-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sala-bar-item__val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--sala-accent-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.sala-bar-item__track {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sala-switch-off-bg);
+  overflow: hidden;
+}
+
+.sala-bar-item__track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sala-accent-deep), var(--sala-accent-bright));
+}
+
+/* Widgets ejecutivos reutilizables (Sala 12: filas KV, semáforo, mini-agenda, checklist y pasos) */
+.sala-kv {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sala-kv__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--velo-05);
+}
+
+.sala-kv__row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.sala-kv__label {
+  color: var(--sala-text-body);
+}
+
+.sala-kv__right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.sala-kv__val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--sala-text-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.sala-kv__sub {
+  font-size: 0.65rem;
+  color: var(--sala-text-muted);
+}
+
+.sala-semaforo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+  font-size: 0.74rem;
+}
+
+.sala-semaforo__lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sala-semaforo__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.sala-semaforo__dot--ok { background: var(--accent-green); }
+.sala-semaforo__dot--warn { background: var(--accent-warm); }
+.sala-semaforo__dot--risk { background: var(--sala-accent); }
+
+.sala-semaforo__tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sala-accent-soft);
+  border: 1px solid var(--sala-border);
+  color: var(--sala-accent-bright);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.sala-cal {
+  position: relative;
+  z-index: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sala-cal__head {
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--sala-text-title);
+}
+
+.sala-cal__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+
+.sala-cal__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 2px;
+  border-radius: 7px;
+  font-size: 0.66rem;
+  color: var(--sala-text-muted);
+}
+
+.sala-cal__day strong {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--sala-text-body);
+}
+
+.sala-cal__day--active {
+  background: var(--sala-accent);
+  color: var(--text-on-accent);
+}
+
+.sala-cal__day--active strong {
+  color: var(--text-on-accent);
+}
+
+.sala-method-note {
+  position: relative;
+  z-index: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--sala-text-body);
+}
+
+.sala-checklist {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sala-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--sala-text-body);
+}
+
+.sala-checklist svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  color: var(--sala-accent-bright);
+}
+
+.sala-steps {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sala-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.sala-step__n {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: var(--sala-accent-soft);
+  border: 1px solid var(--sala-border);
+  color: var(--sala-accent-bright);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.sala-step strong {
+  color: var(--sala-text-title);
+}
+
+.sala-card__select {
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--sala-recess);
+  border: 1px solid var(--sala-recess-border);
+  color: var(--sala-text-title);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Acciones con interruptores limpios */
+.sala-actions {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sala-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.77rem;
+  line-height: 1.28;
+  color: var(--sala-text-body);
+}
+
+.sala-action__text {
+  min-width: 0;
+}
+
+.sala-action__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.sala-action__val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--sala-text-title);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sala-switch {
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 19px;
+  padding: 0;
+  border: 1px solid var(--velo-10);
+  border-radius: 999px;
+  background: var(--sala-switch-off-bg);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.sala-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--sala-switch-knob);
+  transition: transform 160ms ease;
+}
+
+.sala-switch[aria-checked="true"] {
+  background: linear-gradient(90deg, var(--sala-accent-deep), var(--sala-accent));
+  border-color: var(--sala-accent-bright);
+}
+
+.sala-switch[aria-checked="true"]::after {
+  transform: translateX(15px);
+}
+
+/* Pie de tarjeta: acceso directo a la solución */
+.sala-card__foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--velo-08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sala-card__dest {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.69rem;
+  color: var(--sala-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sala-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--sala-accent-soft);
+  border: 1px solid var(--sala-border);
+  color: var(--sala-accent-bright);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.sala-card__cta:hover {
+  background: var(--sala-accent);
+  border-color: var(--sala-accent-bright);
+  color: var(--text-on-accent);
+}
+
+/* Modo compacto para menos densidad visual */
+.sala-grid--compact .sala-field--actions,
+.sala-grid--compact .sala-field--method {
+  display: none;
+}
+
+.sala-empty {
+  grid-column: 1 / -1;
+  padding: 36px 24px;
+  border-radius: 16px;
+  border: 1px dashed var(--sala-border);
+  background: var(--sala-surface);
+  text-align: center;
+}
+
+.sala-empty h2 {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.2rem;
+  color: var(--sala-text-title);
+}
+
+.sala-empty p {
+  margin: 0 auto 16px;
+  max-width: 38rem;
+  font-size: 0.9rem;
+  color: var(--sala-text-muted);
+}
+
+/* ════════════════════════════════════════════════════════════
+   HUB DE 12 SALAS DENTRO DE ECOSISTEMA.HTML
+   ════════════════════════════════════════════════════════════ */
+.hub-section {
+  width: 100%;
+  max-width: 1320px;
+  margin-top: 8px;
+}
+
+.hub-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.hub-section__title {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sala-accent-bright);
+}
+
+.hub-section__hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.hub-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 560px) {
+  .hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 920px) {
+  .hub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .hub-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.hub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--velo-10);
+  color: var(--text-heading);
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.hub-card:hover {
+  border-color: var(--sala-border-hover);
+  background: var(--superficie-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-md);
+}
+
+.hub-card--live {
+  border-color: var(--sala-border);
+  background: var(--sala-surface);
+}
+
+.hub-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hub-card__num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--velo-08);
+  color: var(--text-body);
+}
+
+.hub-card--live .hub-card__num {
+  background: var(--sala-accent-soft);
+  color: var(--sala-accent-bright);
+  border: 1px solid var(--sala-border);
+}
+
+.hub-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hub-card--live .hub-card__badge {
+  color: var(--sala-accent-bright);
+}
+
+.hub-card__eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hub-card__title {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-heading);
+}
+
+.hub-card__summary {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-body);
+}
+
+.hub-card__foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--velo-08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.hub-card--live .hub-card__foot {
+  color: var(--sala-accent-bright);
+}
+
+/* Acceso discreto a los 7 círculos originales mientras se decide si permanecen */
+.eco-legacy-wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-top: 24px;
+  border-top: 1px solid var(--velo-08);
+  padding-top: 18px;
+}
+
+.eco-legacy-toggle {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--velo-05);
+  border: 1px solid var(--velo-10);
+  color: var(--text-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.eco-legacy-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.eco-legacy-toggle:hover {
+  border-color: var(--glass-border-hover);
+  color: var(--text-heading);
+}
+
+.eco-legacy-body {
+  padding-top: 22px;
+}
+
+@media (max-width: 599px) {
+  .sala-topbar__left,
+  .sala-topbar__right {
+    width: 100%;
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+
+  .sala-switcher,
+  .sala-search {
+    width: 100%;
+    max-width: none;
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sala-card,
+  .hub-card,
+  .sala-switch,
+  .sala-switch::after {
+    transition: none;
+  }
+}

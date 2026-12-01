@@ -722,6 +722,10 @@ function initTabs() {
   $$('.tab').forEach(tab => {
     tab.addEventListener('click', () => switchTab(tab.dataset.tab));
   });
+  const reqTab = new URLSearchParams(window.location.search).get('tab');
+  if (reqTab && document.getElementById(`view-${reqTab}`)) {
+    switchTab(reqTab);
+  }
 }
 
 function switchTab(tabId) {

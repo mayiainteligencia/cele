@@ -56,4 +56,8 @@ cerca(r.secciones[0].esperados, 1200); cerca(r.secciones[1].esperados, 200);
 // Escenarios: solo cambian parámetros.
 const e = M.escenarios(datos, P(), { base: { cambios: {} }, alto: { cambios: { participacion_pct: 100 } } }, 'B');
 cerca(e.base.esperados, 1500); cerca(e.alto.esperados, 3000);
+// Marcador: A 40 % - sesgo 5 = 35 % x 1500 = 525; B (sin dato en la encuesta de prueba) usa su propia diferencia.
+datos.encuesta.distancia_a_2024.pct_encuesta_ultimos_3m.B = 30; datos.encuesta.distancia_a_2024.diferencia_pp.B = 2;
+const mk = M.marcador(datos, M.calcular(datos, P(), 'B').estado, 'B');
+cerca(mk.propio.votos, 525); cerca(mk.rival.votos, 28 * 15);
 console.log('meta.prueba.js: todo bien');

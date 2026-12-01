@@ -891,19 +891,26 @@ body[data-page="inicio"] .agent-bubble {
     right: var(--space-sm);
     width: auto;
     flex-direction: row;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: var(--space-sm);
-    padding: 0;
+    padding: 4px var(--space-sm);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
   }
 
-  .sidebar__avatar { margin-bottom: 0; }
+  .sidebar::-webkit-scrollbar { display: none; }
+  .sidebar__avatar { margin-bottom: 0; flex: none; }
 
   .sidebar__nav {
     flex-direction: row;
     gap: var(--space-sm);
     width: auto;
+    flex: none;
   }
+
+  .sidebar__nav li { flex: none; }
 
   .sidebar__logout { margin-top: 0; }
 

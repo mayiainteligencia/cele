@@ -47,6 +47,94 @@
   box-shadow: 0 10px 26px -6px var(--sombra-negra-alta);
 }
 
+/* Círculos de las 12 Salas integrados en el mismo riel */
+.sidebar__icon--sala-live {
+  border-color: var(--sala-border);
+  color: var(--sala-accent-bright);
+}
+
+.sidebar__icon--sala-live:hover {
+  border-color: var(--sala-border-hover);
+  color: var(--sala-accent-bright);
+}
+
+.sidebar__icon--sala.sidebar__icon--active,
+.sidebar__icon--sala.sidebar__icon--active:hover {
+  background: var(--sala-accent);
+  color: var(--text-on-accent);
+  border-color: var(--sala-accent-bright);
+}
+
+.sidebar__badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--superficie-solida);
+  border: 1px solid var(--border-medium);
+  color: var(--text-body);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.sidebar__icon--sala-live .sidebar__badge {
+  border-color: var(--sala-border);
+  color: var(--sala-accent-bright);
+}
+
+.sidebar__icon--sala.sidebar__icon--active .sidebar__badge {
+  background: var(--sala-bg);
+  border-color: var(--sala-accent-bright);
+  color: var(--sala-accent-bright);
+}
+
+.sidebar__divider {
+  width: 28px;
+  height: 1px;
+  margin: 4px 0;
+  background: var(--border-medium);
+}
+
+@media (max-width: 768px) {
+  .sidebar__divider {
+    width: 1px;
+    height: 28px;
+    margin: 0 4px;
+  }
+}
+
+/* Tooltip flotante (no se recorta con overflow-y:auto del sidebar) */
+.sidebar-float-tip {
+  position: fixed;
+  z-index: 9999;
+  transform: translateY(-50%);
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--superficie-solida);
+  border: 1px solid var(--sala-border);
+  color: var(--text-heading);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--sombra-md);
+}
+
+/* Ocultar el ::after nativo en escritorio donde actúa .sidebar-float-tip */
+@media (min-width: 769px) {
+  .sidebar__icon[data-tooltip]::after {
+    display: none;
+  }
+}
+
 /* Tooltip */
 .sidebar__icon[data-tooltip]::after {
   content: attr(data-tooltip);

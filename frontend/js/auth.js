@@ -85,11 +85,64 @@ const NAV = [
   },
 ];
 
+/* Las 12 Salas de Coordinación integradas directamente en el riel circular principal.
+   Cada círculo abre sala.html?sala=<id> y desde ahí lleva a cada solución. */
+const SALAS_NAV = [
+  { salaId: 'inteligencia-electoral',  num: '01', icon: 'landmark',       tema: 'ambar',     label: '01 · Coordinación / Sala de Inteligencia Electoral',  live: true },
+  { salaId: 'inteligencia-medios',     num: '02', icon: 'tv',             tema: 'cian',      label: '02 · Coordinación / Sala de Inteligencia Medios',     live: true },
+  { salaId: 'participacion',           num: '03', icon: 'hand-heart',     tema: 'rojo',      label: '03 · Coordinación / Sala de Participación Ciudadana', live: true },
+  { salaId: 'vinculacion-empresarial', num: '04', icon: 'briefcase',      tema: 'lima',      label: '04 · Coordinación / Sala de Vinculación Empresarial', live: true },
+  { salaId: 'inteligencia-think-tank', num: '05', icon: 'brain',          tema: 'magenta',   label: '05 · Coordinación / Sala de Inteligencia Think Tank', live: true },
+  { salaId: 'ia-juvenil',              num: '06', icon: 'sparkles',       tema: 'purpura',   label: '06 · Coordinación / Sala AI Juvenil',                 live: true },
+  { salaId: 'inteligencia-territorial',num: '07', icon: 'map-pinned',     tema: 'ambar',     label: '07 · Coordinación / Sala de Inteligencia Territorial',live: true },
+  { salaId: 'dia-d',                   num: '08', icon: 'calendar-check', tema: 'naranja',   label: '08 · Coordinación / Sala del Día D',                  live: true },
+  { salaId: 'sala-inteligencia',       num: '09', icon: 'cpu',            tema: 'lima',      label: '09 · Coordinación / Sala de Inteligencia',            live: true },
+  { salaId: 'war-room-crisis',         num: '10', icon: 'siren',          tema: 'naranja',   label: '10 · Coordinación / Sala de War Room y Crisis',       live: true },
+  { salaId: 'datos-nube',              num: '11', icon: 'cloud',          tema: 'azul',      label: '11 · Coordinación / Sala de Datos y Nube',            live: true },
+  { salaId: 'inteligencia-candidato',  num: '12', icon: 'user-check',     tema: 'rojo',      label: '12 · Candidato / Inteligencia de Candidato',          live: true },
+];
+
 /** Grupo al que pertenece la página activa, mirando también sus `sub`. */
 function grupoActivo(pagina) {
   return NAV.find((g) =>
     g.page === pagina || (g.sub || []).some((s) => s.page === pagina)
   );
+}
+
+function salaActivaId() {
+  if (document.body.dataset.page !== 'sala') return '';
+  const p = new URLSearchParams(window.location.search);
+  return p.get('sala') || 'inteligencia-electoral';
+}
+
+function initSidebarFloatingTooltip(nav) {
+  let tip = document.getElementById('ce-sidebar-tip');
+  if (!tip) {
+    tip = document.createElement('div');
+    tip.id = 'ce-sidebar-tip';
+    tip.className = 'sidebar-float-tip';
+    tip.setAttribute('role', 'tooltip');
+    tip.hidden = true;
+    document.body.appendChild(tip);
+  }
+  const show = (el) => {
+    const text = el.getAttribute('data-tooltip');
+    if (!text || window.innerWidth <= 768) { tip.hidden = true; return; }
+    const r = el.getBoundingClientRect();
+    tip.textContent = text;
+    tip.hidden = false;
+    tip.style.left = `${Math.round(r.right + 12)}px`;
+    tip.style.top = `${Math.round(r.top + r.height / 2)}px`;
+  };
+  const hide = () => { tip.hidden = true; };
+
+  nav.querySelectorAll('.sidebar__icon, .avatar--ce').forEach((el) => {
+    el.addEventListener('mouseenter', () => show(el));
+    el.addEventListener('focus', () => show(el));
+    el.addEventListener('mouseleave', hide);
+    el.addEventListener('blur', hide);
+  });
+  nav.addEventListener('scroll', hide, { passive: true });
 }
 
 function renderSidebar() {
@@ -98,31 +151,55 @@ function renderSidebar() {
 
   const activa = document.body.dataset.page;
   const grupo = grupoActivo(activa);
+  const activeSala = salaActivaId();
   const _t = (typeof CEi18n !== 'undefined') ? CEi18n.t : (k) => k;
+
+  const salasHtml = SALAS_NAV.map((s) => {
+    const isActiva = activeSala === s.salaId;
+    const clases = [
+      'sidebar__icon',
+      'sidebar__icon--sala',
+      s.live ? 'sidebar__icon--sala-live' : '',
+      isActiva ? 'sidebar__icon--active' : '',
+    ].filter(Boolean).join(' ');
+    const href = `sala.html?sala=${encodeURIComponent(s.salaId)}`;
+    return `<li>
+      <a href="${href}" class="${clases}" data-sala-tema="${s.tema}" data-tooltip="${s.label}" aria-label="${s.label}">
+        <i data-lucide="${s.icon}"></i>
+        <span class="sidebar__badge" aria-hidden="true">${s.num}</span>
+      </a>
+    </li>`;
+  }).join('');
+
+  const navHtml = NAV.map((item) => {
+    const clases = [
+      'sidebar__icon',
+      grupo && item.page === grupo.page ? 'sidebar__icon--active' : '',
+    ].filter(Boolean).join(' ');
+    const tooltip = item.i18n ? _t(item.i18n) : item.label;
+    const extAttrs = item.external ? ' target="_blank" rel="noopener"' : '';
+    return `<li>
+      <a href="${item.href}" class="${clases}" data-tooltip="${tooltip}" aria-label="${tooltip}"${extAttrs}>
+        <i data-lucide="${item.icon}"></i>
+      </a>
+    </li>`;
+  }).join('');
 
   nav.innerHTML = `
     <div class="sidebar__avatar">
-      <a href="ecosistema.html" class="avatar avatar--sm avatar--ce" data-tooltip="${_t('brand')} (${_t('brand.short')})">
+      <a href="index.html" class="avatar avatar--sm avatar--ce" data-tooltip="${_t('brand')} (${_t('brand.short')})">
         <span class="ce-brand-badge">${_t('brand.short')}</span>
       </a>
     </div>
     <ul class="sidebar__nav">
-      ${NAV.map((item) => {
-        const clases = [
-          'sidebar__icon',
-          grupo && item.page === grupo.page ? 'sidebar__icon--active' : '',
-        ].filter(Boolean).join(' ');
-        const tooltip = item.i18n ? _t(item.i18n) : item.label;
-        const extAttrs = item.external ? ' target="_blank" rel="noopener"' : '';
-        return `<li>
-          <a href="${item.href}" class="${clases}" data-tooltip="${tooltip}"${extAttrs}>
-            <i data-lucide="${item.icon}"></i>
-          </a>
-        </li>`;
-      }).join('')}
+      ${salasHtml}
+      <li class="sidebar__divider" role="separator" aria-hidden="true"></li>
+      ${navHtml}
     </ul>
     <div class="sidebar__lang" style="margin-top:auto; padding:8px 0; display:flex; justify-content:center;" id="sidebar-lang-slot"></div>
   `;
+
+  initSidebarFloatingTooltip(nav);
 
   // Insert language toggle into sidebar
   if (typeof CEi18n !== 'undefined') {

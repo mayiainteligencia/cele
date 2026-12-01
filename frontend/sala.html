@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cerebro Electoral — Salas de Coordinación e Inteligencia.">
+  <title>Sala de Coordinación — Cerebro Electoral</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Estilos base de Cerebro Electoral + módulo reutilizable de Salas -->
+  <link rel="stylesheet" href="css/colors.css">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/salas.css">
+</head>
+<body data-page="sala" data-sala-tema="ambar">
+  <!-- Riel circular principal de Cerebro Electoral (mismo nav bar que alertas, mando, etc.) -->
+  <nav class="sidebar" id="sidebar" aria-label="Navegación principal"></nav>
+
+  <!-- Contenido de la Sala activa -->
+  <main class="main sala-main" id="sala-app" aria-live="polite"></main>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/salas-data.js"></script>
+  <script src="js/sala-engine.js"></script>
+</body>
+</html>

@@ -290,4 +290,217 @@
      por eso vive aparte y no se reusa para nada más. */
   --marca-ce-desde:     #38bdf8;
   --marca-ce-hasta:     #818cf8;
+
+  /* ════════════════════════════════════════════
+     SALAS DE COORDINACIÓN — TEMAS REUTILIZABLES
+     ════════════════════════════════════════════
+     Sistema de tokens para las 12 Salas del Centro de Comando.
+     Cada sala sólo cambia el atributo data-sala-tema en <body>
+     (ambar, cian, violeta, esmeralda, coral, azul) y hereda
+     toda la estructura y componentes sin duplicar CSS.
+     ════════════════════════════════════════════ */
+  --sala-bg:            #070604;
+  --sala-bg-glow:       rgba(245, 166, 35, 0.11);
+  --sala-bg-glow-2:     rgba(217, 119, 6, 0.06);
+  --sala-surface:       rgba(17, 13, 8, 0.90);
+  --sala-surface-hover: rgba(25, 19, 11, 0.96);
+  --sala-recess:        rgba(7, 6, 4, 0.72);
+  --sala-recess-border: rgba(245, 166, 35, 0.22);
+
+  --sala-accent:        #f5a623;
+  --sala-accent-bright: #ffcb57;
+  --sala-accent-deep:   #c97a08;
+  --sala-accent-soft:   rgba(245, 166, 35, 0.12);
+  --sala-accent-md:     rgba(245, 166, 35, 0.28);
+  --sala-border:        rgba(245, 166, 35, 0.32);
+  --sala-border-hover:  rgba(255, 203, 87, 0.72);
+  --sala-glow:          0 12px 32px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(245, 166, 35, 0.14);
+  --sala-glow-hover:    0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(245, 166, 35, 0.16);
+
+  --sala-switch-off-bg: rgba(255, 255, 255, 0.12);
+  --sala-switch-knob:   #fffaf0;
+  --sala-text-title:    #ffffff;
+  --sala-text-body:     #d9d2c5;
+  --sala-text-muted:    #9e9382;
+}
+
+/* Variantes listas para las próximas salas (basta asignar data-sala-tema) */
+[data-sala-tema="naranja"] {
+  --sala-bg:            #0b0603;
+  --sala-bg-glow:       rgba(249, 115, 22, 0.13);
+  --sala-bg-glow-2:     rgba(234, 88, 12, 0.07);
+  --sala-surface:       rgba(22, 12, 7, 0.90);
+  --sala-surface-hover: rgba(32, 17, 10, 0.96);
+  --sala-recess:        rgba(10, 6, 3, 0.74);
+  --sala-recess-border: rgba(249, 115, 22, 0.28);
+  --sala-accent:        #f97316;
+  --sala-accent-bright: #fb923c;
+  --sala-accent-deep:   #c2410c;
+  --sala-accent-soft:   rgba(249, 115, 22, 0.14);
+  --sala-accent-md:     rgba(249, 115, 22, 0.30);
+  --sala-border:        rgba(249, 115, 22, 0.36);
+  --sala-border-hover:  rgba(251, 146, 60, 0.78);
+  --sala-glow-hover:    0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(249, 115, 22, 0.22);
+}
+
+[data-sala-tema="cian"] {
+  --sala-bg:            #04080e;
+  --sala-bg-glow:       rgba(34, 224, 255, 0.10);
+  --sala-bg-glow-2:     rgba(14, 165, 233, 0.06);
+  --sala-surface:       rgba(9, 16, 26, 0.90);
+  --sala-surface-hover: rgba(13, 24, 38, 0.96);
+  --sala-recess:        rgba(4, 8, 14, 0.72);
+  --sala-recess-border: rgba(34, 224, 255, 0.22);
+  --sala-accent:        #22e0ff;
+  --sala-accent-bright: #7ceeff;
+  --sala-accent-deep:   #0284c7;
+  --sala-accent-soft:   rgba(34, 224, 255, 0.12);
+  --sala-accent-md:     rgba(34, 224, 255, 0.28);
+  --sala-border:        rgba(34, 224, 255, 0.30);
+  --sala-border-hover:  rgba(124, 238, 255, 0.72);
+  --sala-glow-hover:    0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(34, 224, 255, 0.16);
+}
+
+[data-sala-tema="purpura"] {
+  --sala-bg:            #08040b;
+  --sala-bg-glow:       rgba(217, 70, 239, 0.12);
+  --sala-bg-glow-2:     rgba(162, 28, 175, 0.07);
+  --sala-surface:       rgba(18, 10, 24, 0.90);
+  --sala-surface-hover: rgba(27, 15, 36, 0.96);
+  --sala-recess:        rgba(8, 4, 12, 0.74);
+  --sala-recess-border: rgba(217, 70, 239, 0.28);
+  --sala-accent:        #d946ef;
+  --sala-accent-bright: #f0abfc;
+  --sala-accent-deep:   #a21caf;
+  --sala-accent-soft:   rgba(217, 70, 239, 0.14);
+  --sala-accent-md:     rgba(217, 70, 239, 0.30);
+  --sala-border:        rgba(217, 70, 239, 0.36);
+  --sala-border-hover:  rgba(240, 171, 252, 0.78);
+  --sala-glow-hover:    0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(217, 70, 239, 0.22);
+}
+
+[data-sala-tema="violeta"] {
+  --sala-bg:            #06050c;
+  --sala-bg-glow:       rgba(139, 92, 246, 0.11);
+  --sala-bg-glow-2:     rgba(109, 76, 240, 0.06);
+  --sala-surface:       rgba(14, 11, 24, 0.90);
+  --sala-surface-hover: rgba(21, 16, 36, 0.96);
+  --sala-recess:        rgba(6, 5, 12, 0.72);
+  --sala-recess-border: rgba(139, 92, 246, 0.24);
+  --sala-accent:        #a78bfa;
+  --sala-accent-bright: #c4b5fd;
+  --sala-accent-deep:   #6d4cf0;
+  --sala-accent-soft:   rgba(139, 92, 246, 0.14);
+  --sala-accent-md:     rgba(139, 92, 246, 0.30);
+  --sala-border:        rgba(139, 92, 246, 0.32);
+  --sala-border-hover:  rgba(196, 181, 253, 0.72);
+  --sala-glow-hover:    0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(139, 92, 246, 0.18);
+}
+
+[data-sala-tema="lima"] {
+  --sala-bg:            #050903;
+  --sala-bg-glow:       rgba(163, 230, 53, 0.11);
+  --sala-bg-glow-2:     rgba(101, 163, 13, 0.06);
+  --sala-surface:       rgba(12, 19, 8, 0.90);
+  --sala-surface-hover: rgba(18, 28, 12, 0.96);
+  --sala-recess:        rgba(5, 9, 3, 0.74);
+  --sala-recess-border: rgba(163, 230, 53, 0.24);
+  --sala-accent:        #84cc16;
+  --sala-accent-bright: #b6f03c;
+  --sala-accent-deep:   #4d7c0f;
+  --sala-accent-soft:   rgba(163, 230, 53, 0.13);
+  --sala-accent-md:     rgba(163, 230, 53, 0.28);
+  --sala-border:        rgba(163, 230, 53, 0.34);
+  --sala-border-hover:  rgba(182, 240, 60, 0.76);
+  --sala-glow-hover:    0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(163, 230, 53, 0.18);
+}
+
+[data-sala-tema="esmeralda"] {
+  --sala-bg:            #040a08;
+  --sala-bg-glow:       rgba(52, 211, 153, 0.10);
+  --sala-bg-glow-2:     rgba(16, 185, 129, 0.06);
+  --sala-surface:       rgba(9, 20, 16, 0.90);
+  --sala-surface-hover: rgba(13, 29, 23, 0.96);
+  --sala-recess:        rgba(4, 10, 8, 0.72);
+  --sala-recess-border: rgba(52, 211, 153, 0.22);
+  --sala-accent:        #34d399;
+  --sala-accent-bright: #6ee7b7;
+  --sala-accent-deep:   #059669;
+  --sala-accent-soft:   rgba(52, 211, 153, 0.12);
+  --sala-accent-md:     rgba(52, 211, 153, 0.28);
+  --sala-border:        rgba(52, 211, 153, 0.30);
+  --sala-border-hover:  rgba(110, 231, 183, 0.70);
+  --sala-glow-hover:    0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(52, 211, 153, 0.16);
+}
+
+[data-sala-tema="magenta"] {
+  --sala-bg:            #0b0409;
+  --sala-bg-glow:       rgba(255, 46, 147, 0.12);
+  --sala-bg-glow-2:     rgba(190, 24, 93, 0.07);
+  --sala-surface:       rgba(22, 9, 18, 0.90);
+  --sala-surface-hover: rgba(32, 13, 26, 0.96);
+  --sala-recess:        rgba(10, 4, 8, 0.74);
+  --sala-recess-border: rgba(255, 46, 147, 0.26);
+  --sala-accent:        #ff2e93;
+  --sala-accent-bright: #ff74b8;
+  --sala-accent-deep:   #be185d;
+  --sala-accent-soft:   rgba(255, 46, 147, 0.14);
+  --sala-accent-md:     rgba(255, 46, 147, 0.30);
+  --sala-border:        rgba(255, 46, 147, 0.36);
+  --sala-border-hover:  rgba(255, 116, 184, 0.78);
+  --sala-glow-hover:    0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(255, 46, 147, 0.20);
+}
+
+[data-sala-tema="rojo"] {
+  --sala-bg:            #0b0405;
+  --sala-bg-glow:       rgba(239, 35, 60, 0.12);
+  --sala-bg-glow-2:     rgba(185, 28, 28, 0.07);
+  --sala-surface:       rgba(21, 9, 10, 0.90);
+  --sala-surface-hover: rgba(31, 13, 15, 0.96);
+  --sala-recess:        rgba(10, 4, 5, 0.74);
+  --sala-recess-border: rgba(239, 35, 60, 0.26);
+  --sala-accent:        #ef233c;
+  --sala-accent-bright: #ff5c6c;
+  --sala-accent-deep:   #b91c1c;
+  --sala-accent-soft:   rgba(239, 35, 60, 0.14);
+  --sala-accent-md:     rgba(239, 35, 60, 0.30);
+  --sala-border:        rgba(239, 35, 60, 0.36);
+  --sala-border-hover:  rgba(255, 92, 108, 0.78);
+  --sala-glow-hover:    0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(239, 35, 60, 0.20);
+}
+
+[data-sala-tema="coral"] {
+  --sala-bg:            #0b0507;
+  --sala-bg-glow:       rgba(255, 61, 110, 0.10);
+  --sala-bg-glow-2:     rgba(225, 29, 72, 0.06);
+  --sala-surface:       rgba(22, 10, 14, 0.90);
+  --sala-surface-hover: rgba(32, 14, 20, 0.96);
+  --sala-recess:        rgba(11, 5, 7, 0.72);
+  --sala-recess-border: rgba(255, 61, 110, 0.24);
+  --sala-accent:        #ff4d79;
+  --sala-accent-bright: #ff85a2;
+  --sala-accent-deep:   #be123c;
+  --sala-accent-soft:   rgba(255, 61, 110, 0.12);
+  --sala-accent-md:     rgba(255, 61, 110, 0.28);
+  --sala-border:        rgba(255, 61, 110, 0.32);
+  --sala-border-hover:  rgba(255, 133, 162, 0.72);
+  --sala-glow-hover:    0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(255, 61, 110, 0.18);
+}
+
+[data-sala-tema="azul"] {
+  --sala-bg:            #040710;
+  --sala-bg-glow:       rgba(91, 134, 255, 0.11);
+  --sala-bg-glow-2:     rgba(42, 56, 196, 0.07);
+  --sala-surface:       rgba(10, 15, 30, 0.90);
+  --sala-surface-hover: rgba(15, 23, 44, 0.96);
+  --sala-recess:        rgba(4, 7, 16, 0.72);
+  --sala-recess-border: rgba(91, 134, 255, 0.24);
+  --sala-accent:        #5b86ff;
+  --sala-accent-bright: #93b4ff;
+  --sala-accent-deep:   #2a38c4;
+  --sala-accent-soft:   rgba(91, 134, 255, 0.14);
+  --sala-accent-md:     rgba(91, 134, 255, 0.28);
+  --sala-border:        rgba(91, 134, 255, 0.32);
+  --sala-border-hover:  rgba(147, 180, 255, 0.72);
+  --sala-glow-hover:    0 18px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(91, 134, 255, 0.18);
 }

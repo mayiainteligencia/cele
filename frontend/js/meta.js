@@ -84,6 +84,14 @@
     return o;
   }
 
-  global.Meta = { calcular, escenarios, aplicar };
+  /* Marcador: votos que hoy marca la encuesta para cada lado, ambos corregidos con su diferencia contra 2024
+     (el propio, con el sesgo editable de la tabla). Es estatal: la encuesta no baja a sección. */
+  function marcador(datos, estado, rival) {
+    const d = datos.encuesta.distancia_a_2024, k = estado.esperados / 100;
+    const lado = (b, sesgo) => ({ bloque: b, pct: d.pct_encuesta_ultimos_3m[b] - sesgo, votos: (d.pct_encuesta_ultimos_3m[b] - sesgo) * k });
+    return { propio: lado(datos.bloque, estado.encuesta.sesgo), rival: lado(rival, d.diferencia_pp[rival] || 0) };
+  }
+
+  global.Meta = { calcular, escenarios, aplicar, marcador };
   if (typeof module !== 'undefined' && module.exports) module.exports = global.Meta;
 }(typeof window !== 'undefined' ? window : globalThis));

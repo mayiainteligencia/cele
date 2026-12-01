@@ -21,6 +21,8 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/decision.css">
+  <link rel="stylesheet" href="css/alertas-tablero.css">
 </head>
 <body data-page="alertas">
 
@@ -42,6 +44,9 @@
           <span class="badge badge--neutral">Construye en Tiempo Real la Elección</span>
         </div>
       </section>
+
+      <!-- Tablero de campaña: días, votos requeridos, viralización, marcador y alertas por sección -->
+      <div id="tablero" style="display:flex; flex-direction:column; gap:var(--space-md);"><p class="dec-nota">Cargando…</p></div>
 
       <!-- Bandeja de Alertas Emergentes en Vivo -->
       <section class="glass-strong" style="padding:var(--space-lg); border-radius:var(--radius-lg);">
@@ -100,6 +105,8 @@
   <script src="js/i18n.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/meta.js"></script>
+  <script src="js/vistas/alertas.js"></script>
   <script>lucide.createIcons();</script>
 </body>
 </html>

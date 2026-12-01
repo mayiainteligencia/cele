@@ -1,0 +1,30 @@
+/* Tablero de campaña (alertas.html). Solo tokens del proyecto; ver DISENO.md. */
+.tab-sel { display: inline-flex; border: 1px solid var(--glass-border-hover, rgba(255,255,255,.25)); border-radius: var(--radius-sm, 8px); overflow: hidden; }
+.tab-sel button { font: 600 .9rem var(--font-sans, Inter, sans-serif); color: var(--text-body); background: transparent; border: 0; padding: 10px 22px; cursor: pointer; }
+.tab-sel button[aria-checked="true"] { background: var(--btn-glass-bg, #2a38c4); color: var(--text-heading); }
+.tab-sel button:focus-visible, .tab-chip:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+.tab-grandes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.tab-grande { padding: 22px 24px; border-radius: var(--radius-lg); border-left: 4px solid var(--accent-cyan); }
+.tab-grande__l { font: 700 .8rem var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.tab-grande__v { font: 800 clamp(2.6rem, 6vw, 4.6rem) / 1.05 var(--font-heading, Inter, sans-serif); color: var(--text-heading); margin: 6px 0; }
+.tab-grande__v--vacio { color: var(--text-muted); }
+.tab-grande__s { font-size: .86rem; color: var(--text-body); line-height: 1.45; }
+.tab-marcador { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; padding: 22px 24px; }
+.tab-lado__n { font: 700 .85rem var(--font-mono, monospace); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.tab-lado__v { font: 800 clamp(2rem, 5vw, 3.6rem) / 1.05 var(--font-heading, Inter, sans-serif); color: var(--text-heading); }
+.tab-lado--rival { text-align: right; } .tab-lado--rival .tab-lado__v { color: var(--accent-coral); } .tab-lado--propio .tab-lado__v { color: var(--accent-cyan); }
+.tab-vs { font: 700 .9rem var(--font-mono, monospace); color: var(--text-muted); text-align: center; }
+.tab-barra { grid-column: 1 / -1; position: relative; height: 16px; background: var(--velo-08, rgba(255,255,255,.08)); border-radius: 8px; overflow: hidden; display: flex; }
+.tab-barra i { display: block; height: 100%; } .tab-barra i:first-child { background: var(--accent-cyan); } .tab-barra i:last-child { background: var(--accent-coral); }
+.tab-meta-linea { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: .9rem; color: var(--text-body); }
+.tab-meta-linea strong { color: var(--text-heading); }
+.tab-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.tab-chip { font: 600 .84rem var(--font-sans, Inter, sans-serif); color: var(--text-body); background: transparent; border: 1px solid var(--glass-border-hover, rgba(255,255,255,.25)); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.tab-chip[aria-pressed="true"] { color: var(--text-heading); background: var(--glass-bg); border-color: var(--accent-cyan); }
+.tab-niv { display: inline-block; font: 700 .72rem var(--font-mono, monospace); letter-spacing: .06em; text-transform: uppercase; padding: 2px 9px; border-radius: 3px; color: #11151c; }
+.tab-niv--rojo { background: var(--sev-critica); } .tab-niv--naranja { background: var(--sev-alta); } .tab-niv--amarillo { background: var(--sev-media); }
+.tab-reglas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.tab-reglas li { padding: 12px 14px; border: 1px solid var(--glass-border); border-radius: var(--radius-md); font-size: .86rem; color: var(--text-body); line-height: 1.45; }
+.tab-reglas strong { display: block; color: var(--text-heading); }
+.tab-scroll { max-height: 520px; overflow: auto; }
+@media (max-width: 720px) { .tab-marcador { grid-template-columns: 1fr; } .tab-lado--rival { text-align: left; } .tab-vs { text-align: left; } }
