@@ -10,6 +10,188 @@
 
 window.CE_SALAS = [
   {
+    id: 'gustavo-a-madero',
+    numero: 'GAM',
+    coordinacion: 'Alcaldía GAM · CDMX',
+    eyebrow: 'ALCALDÍA GUSTAVO A. MADERO · CDMX · DIP. VÍCTOR HUGO LOBO ROMÁN',
+    titulo: 'Gustavo A. Madero — Inteligencia y Monitoreo',
+    resumen: 'Tablero ejecutivo para el Dip. Víctor Hugo Lobo Román en Gustavo A. Madero (CDMX): seguimiento de actores locales reportados rumbo a 2027, verificación de homónimos y acceso directo a monitoreo de medios, escucha social, discursos, viralidad y grafos (sin mapa de Campeche).',
+    tema: 'esmeralda',
+    estado: 'EN VIVO',
+    disponible: true,
+    modulos: [
+      {
+        numero: '01',
+        titulo: 'Perfil y Contexto GAM',
+        subtitulo: 'Dip. Víctor Hugo Lobo Román · Morena',
+        estado: 'EN VIVO',
+        filas: [
+          { label: 'Demarcación', valor: 'Gustavo A. Madero', sub: 'Ciudad de México' },
+          { label: 'Cargo actual', valor: 'Dip. Federal', sub: 'Morena · exdelegado GAM' },
+          { label: 'Enlace local CDMX', valor: 'V. H. Lobo R.', sub: 'Dip. local Congreso CDMX' },
+          { label: 'Horizonte', valor: 'Rumbo a 2027', sub: 'Alcaldía y Congreso' }
+        ],
+        semaforo: { label: 'Seguimiento GAM', estado: 'Activo' },
+        metodologiaTexto: 'Seguimiento de presencia pública, agenda legislativa federal y trabajo territorial en Gustavo A. Madero.',
+        estrategias: [
+          'Monitorear agenda legislativa y cobertura local en GAM.',
+          'Registrar acuerdos partidistas y presencia en territorio.',
+          'Cruzar menciones digitales con temas prioritarios de la alcaldía.'
+        ],
+        acciones: [],
+        url: 'ceNetwork/index.html',
+        destinoLabel: 'ceNetwork · Escucha GAM'
+      },
+      {
+        numero: '02',
+        titulo: 'Actores Internos Morena GAM',
+        subtitulo: 'Perfiles citados en mediciones sept. 2026',
+        estado: 'EN VIVO',
+        filas: [
+          { label: 'Alcalde en funciones', valor: 'Janecarlo Lozano', sub: 'Morena · ex PRD' },
+          { label: 'Mediciones sept. 2026', valor: 'César Cravioto', sub: 'Electoralia / prensa' },
+          { label: 'Mediciones sept. 2026', valor: 'Alberto Martínez', sub: '"Urincho" · Morena' },
+          { label: 'Mediciones sept. 2026', valor: 'Yuri Ayala', sub: 'Morena GAM' }
+        ],
+        metodologiaTexto: 'Seguimiento a perfiles mencionados en reportes periodísticos y encuestas de septiembre de 2026 sobre preferencias internas de Morena en GAM rumbo a 2027.',
+        estrategias: [
+          'Rastrear menciones en radio, prensa y redes de los perfiles internos.',
+          'Documentar tanto actos de coordinación partidista como diferendos locales.',
+          'Dar seguimiento a encuestas públicas rumbo a definiciones 2027.'
+        ],
+        acciones: [],
+        url: 'medios.html?scope=gam#testigos-cand-filtro',
+        destinoLabel: 'MonitorSol GAM · Actores'
+      },
+      {
+        numero: '03',
+        titulo: 'Congreso CDMX y Oposición',
+        subtitulo: 'Dinámica política local en la demarcación',
+        estado: 'EN VIVO',
+        filas: [
+          { label: 'Relación Alcaldía', valor: 'Tensión / acuerdos', sub: 'Reportes locales 2026' },
+          { label: 'Curul Congreso CDMX', valor: 'Gerardo González', sub: 'Entendimiento Morena' },
+          { label: 'Frente partidista', valor: 'Oposición CDMX', sub: 'PAN · PRI · MC' },
+          { label: 'Ámbito', valor: 'GAM y Congreso', sub: 'Ciudad de México' }
+        ],
+        metodologiaTexto: 'Monitoreo de prensa local sobre disputas y entendimientos por curules en el Congreso capitalino y actividad de partidos de oposición en GAM.',
+        estrategias: [
+          'Seguir acuerdos legislativos y posicionamientos en el Congreso CDMX.',
+          'Monitorear actividad territorial y mediática de la oposición en GAM.',
+          'Detectar alertas tempranas de coyuntura política local.'
+        ],
+        acciones: [],
+        url: 'riesgos.html#ce-grafo-conocimiento-box',
+        destinoLabel: 'Grafo de Riesgos y Actores'
+      },
+      {
+        numero: '04',
+        titulo: 'Verificación y Homónimos',
+        subtitulo: 'Fact-Check y desambiguación de entidades',
+        estado: 'EN VIVO',
+        filas: [
+          { label: 'Homónimo detectado', valor: 'Jean Carlos Centeno', sub: 'Cantante vallenato' },
+          { label: 'Vínculo con Lobo Román', valor: 'Sin registro', sub: 'Sin evento ni programa' },
+          { label: 'Confusión frecuente', valor: 'Janecarlo Lozano', sub: 'Alcalde de GAM' },
+          { label: 'Desambiguación', valor: 'Lobo Román / Lobo R.', sub: 'Federal vs. Local' }
+        ],
+        metodologiaTexto: 'Reglas de desambiguación para evitar cruces de homónimos en búsquedas automáticas: no existe ningún registro público, programa ni evento conjunto entre Víctor Hugo Lobo Román y el cantante colombo-venezolano Jean Carlos Centeno (ni con Víctor Hugo Centeno).',
+        estrategias: [
+          'Separar alertas de Janecarlo Lozano de menciones artísticas de Jean Carlos Centeno.',
+          'Distinguir notas de Víctor Hugo Lobo Román y Víctor Hugo Lobo Rodríguez.',
+          'Verificar fuentes oficiales antes de subir cualquier mención al tablero.'
+        ],
+        acciones: [],
+        url: 'fuentes.html',
+        destinoLabel: 'Fuentes y Verificación'
+      },
+      {
+        numero: '05',
+        titulo: 'Monitoreo de Medios CDMX',
+        pregunta: '¿Qué se dice hoy en radio y prensa sobre GAM y sus actores?',
+        estado: 'EN VIVO',
+        metodologia: 'MonitorSol en vivo (CDMX) + filtro de actores GAM',
+        acciones: [
+          { texto: 'MVS 102.5, W Radio 96.9 y Fórmula CDMX', activa: true },
+          { texto: 'Alertas por mención a Víctor Hugo Lobo Román', activa: true },
+          { texto: 'Testigos de actores Morena GAM y oposición', activa: false }
+        ],
+        url: 'medios.html?scope=gam#emisoras-preset',
+        destinoLabel: 'MonitorSol · CDMX / GAM'
+      },
+      {
+        numero: '06',
+        titulo: 'Escucha Social y Redes GAM',
+        pregunta: '¿Qué temas y conversaciones dominan redes en Gustavo A. Madero?',
+        estado: 'EN VIVO',
+        metodologia: 'ceNetwork · escucha multired en CDMX y demarcación',
+        acciones: [
+          { texto: 'Búsqueda por actor (Lobo Román, Lozano, Cravioto)', activa: true },
+          { texto: 'Sentimiento y conversación en CDMX / GAM', activa: true },
+          { texto: 'Detección de picos y narrativas emergentes', activa: false }
+        ],
+        url: 'ceNetwork/index.html',
+        destinoLabel: 'ceNetwork · Escucha Social'
+      },
+      {
+        numero: '07',
+        titulo: 'Inteligencia Viral y Narrativas',
+        pregunta: '¿Qué contenidos y formatos están marcando agenda digital hoy?',
+        estado: 'EN VIVO',
+        metodologia: 'Viral Intelligence Engine · detección de tendencias',
+        acciones: [
+          { texto: 'Seguimiento de tendencias virales en CDMX', activa: true },
+          { texto: 'Análisis de piezas audiovisuales y conectores', activa: true },
+          { texto: 'Alertas de ruido coordinado o desinformación', activa: false }
+        ],
+        url: 'viral.html',
+        destinoLabel: 'Viral Intelligence Engine'
+      },
+      {
+        numero: '08',
+        titulo: 'Evaluación de Discursos',
+        pregunta: '¿Qué coherencia e impacto tiene cada mensaje para GAM?',
+        estado: 'EN VIVO',
+        metodologia: 'Evaluación discursiva, validación factual y líneas temáticas',
+        acciones: [
+          { texto: 'Evaluación previa de discursos y pronunciamientos', activa: true },
+          { texto: 'Alineación con demandas vecinales de la demarcación', activa: true },
+          { texto: 'Consistencia narrativa en entrevistas y foros', activa: false }
+        ],
+        url: 'discursos.html#disc-form',
+        destinoLabel: 'Evaluador de Discursos'
+      },
+      {
+        numero: '09',
+        titulo: 'Voces Ciudadanas (CDMX / GAM)',
+        pregunta: '¿Qué prioridades expresan vecinos y comunidades hoy?',
+        estado: 'EN VIVO',
+        metodologia: 'México Escucha (ceDiscuss) · monitoreo y consulta abierta',
+        acciones: [
+          { texto: 'Monitoreo ciudadano nacional y CDMX', activa: true },
+          { texto: 'Panel de priorización de demandas vecinales', activa: true },
+          { texto: 'Participación ciudadana y sistematización', activa: false }
+        ],
+        url: 'ceDiscuss/index.html#/monitoreo',
+        destinoLabel: 'ceDiscuss · México Escucha'
+      },
+      {
+        numero: '10',
+        titulo: 'Grafo de Conocimiento y Agentes',
+        pregunta: '¿Cómo se conectan actores, alertas y agentes en tiempo real?',
+        estado: 'EN VIVO',
+        metodologia: 'Grafo de entidades + monitoreo de agentes CE en vivo',
+        acciones: [
+          { texto: 'Grafo de conocimiento y relaciones de actores', activa: true },
+          { texto: 'Bandeja de alertas operativas y redes en vivo', activa: true },
+          { texto: 'Trazabilidad, roles y matriz de datos (28 hojas)', activa: false }
+        ],
+        url: 'alertas.html#ce-grafo-conocimiento-box',
+        destinoLabel: 'Grafo y Agentes en Vivo'
+      }
+    ]
+  },
+  {
     id: 'inteligencia-electoral',
     numero: '01',
     coordinacion: 'Coordinación',
@@ -2643,5 +2825,5 @@ window.CE_SALAS = [
         destinoLabel: 'Ciclo de decisión ejecutivo'
       }
     ]
-  }
+  },
 ];

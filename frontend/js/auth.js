@@ -88,6 +88,7 @@ const NAV = [
 /* Las 12 Salas de Coordinación integradas directamente en el riel circular principal.
    Cada círculo abre sala.html?sala=<id> y desde ahí lleva a cada solución. */
 const SALAS_NAV = [
+  { salaId: 'gustavo-a-madero',        num: 'GAM', icon: 'building-2',    tema: 'esmeralda', label: 'GAM · Gustavo A. Madero (Dip. Víctor Hugo Lobo Román)', live: true },
   { salaId: 'inteligencia-electoral',  num: '01', icon: 'landmark',       tema: 'ambar',     label: '01 · Coordinación / Sala de Inteligencia Electoral',  live: true },
   { salaId: 'inteligencia-medios',     num: '02', icon: 'tv',             tema: 'cian',      label: '02 · Coordinación / Sala de Inteligencia Medios',     live: true },
   { salaId: 'participacion',           num: '03', icon: 'hand-heart',     tema: 'rojo',      label: '03 · Coordinación / Sala de Participación Ciudadana', live: true },
@@ -112,7 +113,7 @@ function grupoActivo(pagina) {
 function salaActivaId() {
   if (document.body.dataset.page !== 'sala') return '';
   const p = new URLSearchParams(window.location.search);
-  return p.get('sala') || 'inteligencia-electoral';
+  return p.get('sala') || SALAS_NAV[0].salaId;
 }
 
 function initSidebarFloatingTooltip(nav) {

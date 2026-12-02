@@ -680,7 +680,10 @@
   
   let chunksCount = 0;
   let alertasCount = 0;
-  let keywordsActivas = ['candidato', 'campeche', 'partido', 'campaña', 'elecciones'];
+  const IS_GAM = new URLSearchParams(window.location.search).get('scope') === 'gam';
+  let keywordsActivas = IS_GAM
+    ? ['Gustavo A. Madero', 'Víctor Hugo Lobo', 'Janecarlo Lozano', 'César Cravioto', 'Morena', 'CDMX']
+    : ['candidato', 'campeche', 'partido', 'campaña', 'elecciones'];
 
   /* ── Emisoras de Campeche ──
      Las 20 que se monitorean, con su stream y su logo. Sustituyen al preset
@@ -702,7 +705,14 @@
      en silencio con un 401 que parece una emisora caída. IRIDIUM además
      redirige (302) a surfernetwork con un token de vida corta, así que hay
      que seguir la redirección en cada conexión y no cachear la URL final. */
-  const EMISORAS_PRESET = [
+  const EMISORAS_PRESET = IS_GAM ? [
+    { nombre: 'MVS Noticias 102.5 FM (CDMX)', url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/XHMVSFM_SC', logo: '', cat: 'noticias · cdmx' },
+    { nombre: 'W Radio 96.9 FM (CDMX)',       url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/W_RADIO_SC', logo: '', cat: 'noticias · cdmx' },
+    { nombre: 'Radio Fórmula 103.3 FM',       url: 'https://mdstrm.com/audio/61e1e088d04d7744686ace49/live.m3u8',                 logo: '', cat: 'noticias · cdmx' },
+    { nombre: 'Imagen Radio 90.5 FM',         url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/XEDAFM_SC',  logo: '', cat: 'noticias · cdmx' },
+    { nombre: 'Heraldo Radio 98.5 FM',        url: 'https://stream.radiojar.com/g33sp4yqd6quv',                                    logo: '', cat: 'noticias · cdmx' },
+    { nombre: 'Radio Centro 1030 AM',         url: 'https://playerservices.streamtheworld.com/api/livestream-redirect/XEQR_AM_SC', logo: '', cat: 'noticias · cdmx' },
+  ] : [
     { nombre: 'Ahora Noticias Radio',        url: 'https://radio13.servidorderadio.net/8102/stream',                  logo: 'ahoranoticias.png',                cat: 'noticias' },
     { nombre: 'Radio Fórmula Campeche',      url: 'https://sp2.servidorrprivado.com:10886/stream',                    logo: 'radioformulacampeche.webp',        cat: 'noticias' },
     { nombre: 'TRC Radio Campeche',          url: 'https://streamingcwsradio30.com/8288/stream',                      logo: 'trcradio.jpg',                     cat: 'noticias' },
@@ -727,14 +737,23 @@
 
   const RUTA_LOGOS = 'assets/images/emisoras/';
 
-  const KW_SUGERIDAS = ['candidato', 'campeche', 'partido', 'campaña', 'elecciones', 'votos', 'gobernador', 'diputado', 'pemex', 'carmen', 'calakmul'];
+  const KW_SUGERIDAS = IS_GAM
+    ? ['Gustavo A. Madero', 'GAM', 'Víctor Hugo Lobo', 'Janecarlo Lozano', 'César Cravioto', 'Alberto Martínez Urincho', 'Yuri Ayala', 'Gerardo González', 'Morena', 'CDMX', 'Congreso CDMX']
+    : ['candidato', 'campeche', 'partido', 'campaña', 'elecciones', 'votos', 'gobernador', 'diputado', 'pemex', 'carmen', 'calakmul'];
 
   /* ── Candidatos rastreados ──
      `alias` son las formas en que una emisora puede nombrarlos. Se evitan
      apellidos sueltos y comunes (Arce, Castro) para no inventar menciones.
      La búsqueda ignora acentos y mayúsculas: Whisper a veces los omite. */
   const RUTA_CAND = 'assets/images/candidatos/';
-  const CANDIDATOS = [
+  const CANDIDATOS = IS_GAM ? [
+    { id:'lobo',     ini:'VL', nombre:'Víctor Hugo Lobo Román',     corto:'Víctor Hugo Lobo',   partido:'MORENA', clase:'morena', foto:'', alias:['Víctor Hugo Lobo Román','Víctor Hugo Lobo','Lobo Román'] },
+    { id:'lozano',   ini:'JL', nombre:'Janecarlo Lozano Reynoso',   corto:'Janecarlo Lozano',   partido:'MORENA', clase:'morena', foto:'', alias:['Janecarlo Lozano Reynoso','Janecarlo Lozano'] },
+    { id:'cravioto', ini:'CC', nombre:'César Cravioto',             corto:'César Cravioto',     partido:'MORENA', clase:'morena', foto:'', alias:['César Cravioto Romero','César Cravioto'] },
+    { id:'urincho',  ini:'AM', nombre:'Alberto Martínez "Urincho"', corto:'Alberto Martínez',   partido:'MORENA', clase:'morena', foto:'', alias:['Alberto Martínez Urincho','Alberto Martínez','Urincho'] },
+    { id:'ayala',    ini:'YA', nombre:'Yuri Ayala',                 corto:'Yuri Ayala',         partido:'MORENA', clase:'morena', foto:'', alias:['Yuri Ayala'] },
+    { id:'gonzalez', ini:'GG', nombre:'Gerardo González García',    corto:'Gerardo González',   partido:'MORENA', clase:'morena', foto:'', alias:['Gerardo González García','Gerardo González'] },
+  ] : [
     { id:'pablo',    ini:'PG', nombre:'Pablo Gutiérrez Lazarus',   corto:'Pablo Gutiérrez',  partido:'MORENA', clase:'morena', foto:'pablogutierrezlazarus.webp', alias:['Pablo Gutiérrez Lazarus','Pablo Gutiérrez','Gutiérrez Lazarus'] },
     { id:'layda',    ini:'LS', nombre:'Layda Sansores',            corto:'Layda Sansores',   partido:'MORENA', clase:'morena', foto:'laydaSansores.jpg',          alias:['Layda Sansores','Layda','Sansores'] },
     { id:'eliseo',   ini:'EF', nombre:'Eliseo Fernández Montúfar', corto:'Eliseo Fernández', partido:'MC',     clase:'mc',     foto:'eliseofernandez.webp',       alias:['Eliseo Fernández Montúfar','Eliseo Fernández','Fernández Montúfar','Eliseo'] },
@@ -763,7 +782,8 @@
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[ch]));
 
   function fotoCand(c, extra = '') {
-    return `<span class="cand-foto cand-foto--${c.clase}" ${extra}>${c.ini}<img src="${RUTA_CAND}${c.foto}" alt="" loading="lazy" onerror="this.remove()"></span>`;
+    const img = c.foto ? `<img src="${RUTA_CAND}${c.foto}" alt="" loading="lazy" onerror="this.remove()">` : '';
+    return `<span class="cand-foto cand-foto--${c.clase}" ${extra}>${c.ini}${img}</span>`;
   }
 
   function renderCandidatos() {
@@ -815,6 +835,15 @@
 
   // ── Init ──────────────────────────────────────────────────────────
   document.addEventListener('DOMContentLoaded', async () => {
+    if (IS_GAM) {
+      document.title = 'MonitorSol GAM · Monitoreo de Medios CDMX — Cerebro Electoral';
+      const h1 = document.querySelector('.mando-header__title-box h1');
+      if (h1) h1.innerHTML = '<i data-lucide="radio" style="color:var(--accent-cyan);"></i> MonitorSol — Monitoreo de Medios · Gustavo A. Madero (CDMX)';
+      const kwInput = document.getElementById('input-keyword');
+      if (kwInput) kwInput.placeholder = 'Ej: Gustavo A. Madero, Víctor Hugo Lobo, Janecarlo Lozano, CDMX...';
+      const presetLabel = document.getElementById('emisoras-preset')?.previousElementSibling;
+      if (presetLabel) presetLabel.innerHTML = '<i data-lucide="radio" class="icon-xs"></i> Emisoras Preset (CDMX / Nacionales · GAM)';
+    }
     CE.initAgents('medios');
     lucide.createIcons();
     renderEmisoras();
@@ -868,8 +897,9 @@
     const grid = document.getElementById('emisoras-preset');
     grid.innerHTML = EMISORAS_PRESET.map((e, i) => `
       <button class="emisora-btn" data-idx="${i}" onclick="selectEmisora(${i})" title="${e.nombre}">
-        <img class="emisora-logo" src="${RUTA_LOGOS}${e.logo}" alt="" loading="lazy"
-             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emisora-dot'}))">
+        ${e.logo
+          ? `<img class="emisora-logo" src="${RUTA_LOGOS}${e.logo}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'emisora-dot'}))">`
+          : `<span class="emisora-dot"></span>`}
         <div>
           <div style="font-size:0.78rem; font-weight:600; color:var(--text-heading); line-height:1.2;">${e.nombre}</div>
           <div style="font-size:0.65rem; color:var(--text-muted);">${e.cat}</div>
@@ -1518,7 +1548,14 @@
 
   // Genera un volumen alto de sesiones activas (ej: 18 estaciones) para testear scrollbar/búsqueda
   function getMockActiveSessions() {
-    const baseList = [
+    const baseList = IS_GAM ? [
+      { id: '1', nombre: 'MVS Noticias 102.5 FM (CDMX)', chunks: 164, det: 28, kws: ['Gustavo A. Madero', 'Víctor Hugo Lobo', 'CDMX', 'Morena'] },
+      { id: '2', nombre: 'W Radio 96.9 FM (CDMX)', chunks: 210, det: 31, kws: ['Janecarlo Lozano', 'GAM', 'Congreso CDMX', 'Morena'] },
+      { id: '3', nombre: 'Radio Fórmula 103.3 FM', chunks: 185, det: 24, kws: ['Víctor Hugo Lobo', 'César Cravioto', 'CDMX'] },
+      { id: '4', nombre: 'Imagen Radio 90.5 FM', chunks: 142, det: 16, kws: ['Gustavo A. Madero', 'Morena', 'CDMX'] },
+      { id: '5', nombre: 'Heraldo Radio 98.5 FM', chunks: 118, det: 19, kws: ['Alcaldía GAM', 'Janecarlo Lozano', 'Yuri Ayala'] },
+      { id: '6', nombre: 'Radio Centro 1030 AM', chunks: 96, det: 12, kws: ['Congreso CDMX', 'Gerardo González', 'GAM'] },
+    ] : [
       { id: '1', nombre: 'MVS Noticias 102.5 FM', chunks: 142, det: 23, kws: ['candidato', 'mexico', 'pemex', 'campeche', 'partido'] },
       { id: '2', nombre: 'Radio Disney 92.1 FM', chunks: 89, det: 5, kws: ['disney', 'hoy', 'tarde', 'noche'] },
       { id: '3', nombre: 'W Radio 96.9 FM', chunks: 210, det: 34, kws: ['partido', 'votos', 'elecciones', 'campeche'] },
@@ -1583,6 +1620,14 @@
 
   // ── Demo mode (backend offline) ────────────────────────────────────
   function getDemoTestigos() {
+    if (IS_GAM) {
+      return [
+        { id:701, simulado:true, sesion_id:'gam-01', emisora_nombre:'MVS Noticias 102.5 FM (CDMX)', keyword_detectada:'víctor hugo lobo', transcripcion:'Ejemplo de monitoreo: cobertura sobre la agenda legislativa federal del diputado Víctor Hugo Lobo Román en Gustavo A. Madero.', timestamp:'2026-09-18T08:30:00.000000' },
+        { id:702, simulado:true, sesion_id:'gam-02', emisora_nombre:'W Radio 96.9 FM (CDMX)', keyword_detectada:'janecarlo lozano', transcripcion:'Ejemplo de monitoreo: notas locales en la alcaldía Gustavo A. Madero encabezada por Janecarlo Lozano Reynoso y encuentros partidistas de Morena.', timestamp:'2026-09-18T10:15:00.000000' },
+        { id:703, simulado:true, sesion_id:'gam-03', emisora_nombre:'Radio Fórmula 103.3 FM', keyword_detectada:'césar cravioto', transcripcion:'Ejemplo de monitoreo: mesa de análisis sobre mediciones públicas de septiembre de 2026 en GAM rumbo a 2027 (Janecarlo Lozano, César Cravioto, Víctor Hugo Lobo, Alberto Martínez y Yuri Ayala).', timestamp:'2026-09-17T13:20:00.000000' },
+        { id:704, simulado:true, sesion_id:'gam-04', emisora_nombre:'Heraldo Radio 98.5 FM', keyword_detectada:'gerardo gonzález', transcripcion:'Ejemplo de monitoreo: seguimiento informativo sobre acuerdos en el Congreso de la CDMX entre Morena, Víctor Hugo Lobo Rodríguez y Gerardo González García.', timestamp:'2026-09-16T17:45:00.000000' },
+      ];
+    }
     return [
       { id:437, sesion_id:'df9b228a', emisora_nombre:'MVS Noticias 102.5 FM', keyword_detectada:'mexico', transcripcion:'Y tú ya elegiste tu próximo reto, este 9 de agosto corre la carrera del sindicato mexico.', timestamp:'2026-07-28T13:13:24.630738' },
       { id:436, sesion_id:'df9b228a', emisora_nombre:'MVS Noticias 102.5 FM', keyword_detectada:'partido', transcripcion:'El partido de gobierno anunció nuevas medidas para los ciudadanos de Campeche.', timestamp:'2026-07-28T13:12:59.720407' },
@@ -1609,7 +1654,14 @@
     ];
   }
 
-  const DEMO_FRASES = [
+  const DEMO_FRASES = IS_GAM ? [
+    'Bienvenidos a MVS Noticias en la Ciudad de México, son las ocho de la mañana.',
+    'En Gustavo A. Madero continúan las jornadas informativas y actividades vecinales.',
+    'Reporte de Congreso CDMX: acuerdos y seguimiento legislativo rumbo a 2027.',
+    'Seguimiento de cobertura sobre actores locales de Morena en Gustavo A. Madero.',
+    'Agenda pública de la demarcación: movilidad, agua y servicios urbanos en GAM.',
+    'Resumen matutino de prensa capitalina y actividad política en la zona norte de la CDMX.',
+  ] : [
     'Bienvenidos a MVS Noticias, son las ocho de la mañana.',
     'El candidato presentó su propuesta de gobierno ante medios.',
     'En Campeche, autoridades continúan trabajos de mantenimiento vial.',

@@ -140,7 +140,7 @@
 
       <section class="sala-header">
         <div>
-          <p class="sala-header__eyebrow">${esc(sala.coordinacion)} · Sala ${esc(sala.numero)} de ${SALAS.length}</p>
+          <p class="sala-header__eyebrow">${esc(sala.eyebrow || `${sala.coordinacion} · Sala ${sala.numero} de ${SALAS.length}`)}</p>
           <h1 class="sala-header__title">${esc(sala.coordinacion)} / ${esc(sala.titulo)}</h1>
           <p class="sala-header__desc">${esc(sala.resumen)}</p>
         </div>
