@@ -846,7 +846,7 @@ export async function descargarReporte(a: Api, id: string): Promise<void> {
     throw new Error(d);
   }
   const url = URL.createObjectURL(await r.blob());
-  const el = Object.assign(document.createElement('a'), { href: url, download: `reporte-${id}.pdf` });
+  const el = Object.assign(document.createElement('a'), { href: url, download: /filename="([^"]+)"/.exec(r.headers.get('Content-Disposition') || '')?.[1] ?? `reporte-${id}.pdf` });
   document.body.appendChild(el);
   el.click();
   el.remove();

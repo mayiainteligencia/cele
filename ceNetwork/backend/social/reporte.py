@@ -1,6 +1,9 @@
 """Reporte PDF de una búsqueda guardada: cifras en código + una sola llamada a Gemini para el porqué, qué mejorar, quiénes mencionan y positivismo."""
 import io
 import json
+import re
+import unicodedata
+from pathlib import Path
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 from xml.sax.saxutils import escape
@@ -10,12 +13,14 @@ from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
 from reportlab.platypus import BaseDocTemplate, Frame, KeepTogether, PageTemplate, Paragraph, Spacer, Table, TableStyle
 
 from social import llm
 
-NEON, NEON2, NEGRO, PANEL, TEXTO, GRIS = "#39FF14", "#B6FF3B", "#050505", "#101410", "#F2F5F2", "#8A9A8A"
+NEON, NEON2, NEGRO, PANEL, TEXTO, GRIS = "#C6FF00", "#E4FF5C", "#050505", "#101410", "#F2F5F2", "#8A9A8A"
 ROJO, AMBAR = "#FF4D6A", "#FFC83D"
+LOGO = Path(__file__).parent / "assets" / "logo.png"
 TIPO_ETQ = {"persona": "La persona", "oficial": "Oficial", "afin": "Afín", "medio": "Medios", "ciudadano": "Ciudadanos", "sin_clasificar": "Sin clasificar"}
 
 
@@ -110,6 +115,9 @@ def _fondo(c, doc) -> None:
     c.rect(0, 0, w, h, stroke=0, fill=1)
     c.setFillColor(HexColor(NEON))
     c.rect(0, h - 5 * mm, w, 5 * mm, stroke=0, fill=1)
+    if LOGO.exists():   # logo blanco arriba a la derecha en todas las páginas
+        lw = 38 * mm
+        c.drawImage(ImageReader(str(LOGO)), w - 15 * mm - lw, h - 17 * mm, width=lw, height=lw * 63 / 395, mask="auto")
     c.setFont("Helvetica", 8)
     c.setFillColor(HexColor(GRIS))
     c.drawString(15 * mm, 8 * mm, "ceNetwork · Reporte de escucha social · Generado con apoyo de IA: validar antes de publicar")
@@ -208,3 +216,11 @@ def generar(entrada: Dict[str, Any], refrescar: bool = False) -> tuple:
     previa = (entrada.get("resumen") or {}).get("reporte_ia")
     n = previa if previa and previa.get("ia") and not refrescar else narrativa(d)
     return pdf(entrada, d, n), n
+
+
+def nombre_archivo(entrada: Dict[str, Any]) -> str:
+    """reporte_<Persona|Mencion>_<Tema>_<AAAA-MM-DD>.pdf, solo ASCII."""
+    modo = {"persona": "Persona", "lugar": "Lugar"}.get(entrada.get("modo") or "", "Mencion")
+    tema = unicodedata.normalize("NFKD", str(entrada.get("tema") or "busqueda")).encode("ascii", "ignore").decode()
+    tema = re.sub(r"[^A-Za-z0-9]+", "", tema.title())[:40] or "busqueda"
+    return f"reporte_{modo}_{tema}_{(entrada.get('fecha') or '')[:10] or datetime.now().strftime('%Y-%m-%d')}.pdf"

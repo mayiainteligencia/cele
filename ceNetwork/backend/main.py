@@ -88,6 +88,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["Content-Disposition", "X-Reporte-IA"],
 )
 
 
@@ -1021,4 +1022,4 @@ async def reporte_pdf(hid: str, refrescar: bool = False):
     pdf, n = reporte_mod.generar(e, refrescar)
     if n.get("ia"):
         historial.anexar(hid, "reporte_ia", n)
-    return Response(content=pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="reporte-{hid}.pdf"', "X-Reporte-IA": "1" if n.get("ia") else "0"})
+    return Response(content=pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{reporte_mod.nombre_archivo(e)}"', "X-Reporte-IA": "1" if n.get("ia") else "0"})
