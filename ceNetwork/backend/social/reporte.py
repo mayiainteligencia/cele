@@ -164,8 +164,8 @@ def _fondo(c, doc) -> None:
     c.setFillColor(HexColor(NEON))
     c.rect(0, h - 5 * mm, w, 5 * mm, stroke=0, fill=1)
     if LOGO.exists():   # logo de Cerebro Electoral (versión para fondo negro) arriba a la derecha en todas las páginas
-        lw = 30 * mm
-        c.drawImage(ImageReader(str(LOGO)), w - 15 * mm - lw, h - 11 * mm - lw * LOGO_H / LOGO_W, width=lw, height=lw * LOGO_H / LOGO_W, mask="auto")
+        lw = 28 * mm   # el contenido arranca 38 mm bajo el borde (topMargin): el logo ocupa de 10 a ~32 mm y nunca lo pisa
+        c.drawImage(ImageReader(str(LOGO)), w - 15 * mm - lw, h - 10 * mm - lw * LOGO_H / LOGO_W, width=lw, height=lw * LOGO_H / LOGO_W, mask="auto")
     c.setFont("Helvetica", 8)
     c.setFillColor(HexColor(GRIS))
     c.drawString(15 * mm, 8 * mm, "ceNetwork · Reporte de escucha social · Generado con apoyo de IA: validar antes de publicar")
@@ -190,9 +190,9 @@ def _lista(items: List[str], e: Dict[str, ParagraphStyle], color: str = NEON) ->
 def pdf(entrada: Dict[str, Any], d: Dict[str, Any], n: Dict[str, Any], img: Optional[bytes] = None) -> bytes:
     e = _estilos()
     buf = io.BytesIO()
-    doc = BaseDocTemplate(buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=16 * mm, bottomMargin=16 * mm, title=f"Reporte · {d['tema']}", author="ceNetwork")
+    doc = BaseDocTemplate(buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=38 * mm, bottomMargin=16 * mm, title=f"Reporte · {d['tema']}", author="ceNetwork")
     ancho = A4[0] - 30 * mm
-    doc.addPageTemplates([PageTemplate(id="p", frames=[Frame(doc.leftMargin, doc.bottomMargin, ancho, A4[1] - 32 * mm, id="f")], onPage=_fondo)])
+    doc.addPageTemplates([PageTemplate(id="p", frames=[Frame(doc.leftMargin, doc.bottomMargin, ancho, A4[1] - doc.bottomMargin - doc.topMargin, id="f", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)], onPage=_fondo)])
     s: List[Any] = []
     # Portada
     portada = [Paragraph("REPORTE DE ESCUCHA SOCIAL", e["small"]), Spacer(1, 4), Paragraph(_t(d["tema"]), e["h1"]), Spacer(1, 4),
