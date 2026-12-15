@@ -31,6 +31,7 @@ import {
   estimadoComentarios,
   extraerComentarios,
   calcularQueSeSabe,
+  descargarReporte,
   borradorAlerta,
   borrarHistorial,
   checkBackendSearchMode,
@@ -2426,6 +2427,9 @@ export function createCeNetworkApp(overrides: Partial<CeNetworkConfig> = {}): vo
             <span class="cenet-meta-tag">Periodo: <strong>${escapeHtml(summary.periodo?.etiqueta ?? `${windowDays} días`)}</strong></span>
             <span class="cenet-meta-tag cenet-meta-tag--mono" title="Fecha de la corrida">${LUCIDE_SVG.clock}<span>${escapeHtml(formatCorridaDate(summary.fecha_corrida))}</span></span>
           </div>
+          ${summary.id ? `<button type="button" class="cenet-btn-reporte" id="cenet-reporte-btn" title="PDF con lo extraído, el porqué, qué mejorar, quiénes mencionan y positivismo (usa 1 petición a Gemini)">
+            <svg class="cenet-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+            <span>Descargar reporte</span></button>` : ''}
         </div>
         <button type="button" class="cenet-close-btn" id="cenet-panel-close" aria-label="Cerrar panel de resultados">
           ${LUCIDE_SVG.close}
@@ -2682,6 +2686,22 @@ export function createCeNetworkApp(overrides: Partial<CeNetworkConfig> = {}): vo
       }).catch(() => undefined);
     }
     const ayuda = { pasos: () => renderPasosSiguientes(summary), enlazar: enlazarPasos };
+
+    const repBtn = drawerBody.querySelector<HTMLButtonElement>('#cenet-reporte-btn');
+    repBtn?.addEventListener('click', async () => {
+      const lbl = repBtn.querySelector('span');
+      repBtn.disabled = true;
+      if (lbl) lbl.textContent = 'Generando PDF…';
+      try {
+        await descargarReporte(apiHist, summary.id as string);
+        if (lbl) lbl.textContent = 'Descargar reporte';
+      } catch (err) {
+        if (lbl) lbl.textContent = `Error: ${(err as Error).message}`.slice(0, 60);
+        setTimeout(() => { if (lbl) lbl.textContent = 'Descargar reporte'; }, 4000);
+      } finally {
+        repBtn.disabled = false;
+      }
+    });
 
     drawerBody.querySelectorAll<HTMLElement>('[data-descartes-toggle]').forEach((b) =>
       b.addEventListener('click', () => {

@@ -834,3 +834,21 @@ export const calcularQueSeSabe = (a: Api, id: string) => postPersona<QueSeSabe>(
 export const estimadoMedir = (a: Api, id: string, nombre: string) =>
   postPersona<EstimadoMedir>(a, `/radar/${encodeURIComponent(id)}/medir/estimado?nombre=${encodeURIComponent(nombre)}`, undefined, 'GET');
 export const medirCuenta = (a: Api, id: string, nombre: string) => postPersona<Radar>(a, `/radar/${encodeURIComponent(id)}/medir`, { nombre, confirmar: true });
+
+/** Reporte PDF de una búsqueda guardada: pide el archivo al backend y lo descarga. */
+export async function descargarReporte(a: Api, id: string): Promise<void> {
+  const headers: Record<string, string> = {};
+  if (a.apiToken) headers['X-API-Token'] = a.apiToken;
+  const r = await fetch(`${a.apiUrl}/reporte/${encodeURIComponent(id)}`, { method: 'POST', headers });
+  if (!r.ok) {
+    let d = `Error HTTP ${r.status}`;
+    try { d = ((await r.json()) as { detail?: string }).detail || d; } catch { /* mensaje por defecto */ }
+    throw new Error(d);
+  }
+  const url = URL.createObjectURL(await r.blob());
+  const el = Object.assign(document.createElement('a'), { href: url, download: `reporte-${id}.pdf` });
+  document.body.appendChild(el);
+  el.click();
+  el.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}

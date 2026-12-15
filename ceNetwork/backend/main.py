@@ -13,7 +13,7 @@ import threading
 import time
 from typing import Any, Dict, List, Optional
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -29,6 +29,7 @@ from social.facebook import (
 from social import periodo as periodo_mod
 from social import referentes
 from social import quesesabe
+from social import reporte as reporte_mod
 from social import persona as persona_mod
 from social import plataformas as plataformas_mod
 from social import alertas as alertas_sc, decision as decision_mod, alternativas as alternativas_mod, analisis, coincidencia, entidades, historial, lexico, llm, monitoreo, radar, senal
@@ -1011,3 +1012,13 @@ async def social_buscar_resumen(search_id: str):
     if cached is not None:
         return {**cached, "id": search_id, "cached": True}
     raise HTTPException(status_code=404, detail="Resumen de búsqueda no encontrado o expirado.")
+
+
+@app.post("/reporte/{hid}", dependencies=[Depends(verify_api_token)])
+async def reporte_pdf(hid: str, refrescar: bool = False):
+    """PDF de una búsqueda guardada. Cifras en código + 1 petición a Gemini (se guarda y no se repite salvo refrescar)."""
+    e = _entrada(hid)
+    pdf, n = reporte_mod.generar(e, refrescar)
+    if n.get("ia"):
+        historial.anexar(hid, "reporte_ia", n)
+    return Response(content=pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="reporte-{hid}.pdf"', "X-Reporte-IA": "1" if n.get("ia") else "0"})

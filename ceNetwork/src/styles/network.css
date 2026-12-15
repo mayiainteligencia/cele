@@ -1907,3 +1907,32 @@ body.cenet-sc-bloqueado { overflow: hidden; }
 .cenet-sc__btn:focus-visible, .cenet-bd-chip:focus-visible, .cenet-bd-tab:focus-visible, .cenet-bd-card__t:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
 @media (max-width: 680px) { .cenet-sc-panel { right: 6px; max-height: calc(100vh - 130px); } .cenet-bd-chips__t { min-width: 100%; } .cenet-bd-tab { padding: 8px 8px; font-size: .85rem; } }
 .cenet-sc-panel a { color: var(--accent-cyan); }
+
+/* Botón «Descargar reporte» (verde neón de la marca) */
+.cenet-btn-reporte { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px;
+  background: #39ff14; color: #050505; font: 800 .82rem/1 var(--font-sans); letter-spacing: .02em; cursor: pointer; box-shadow: 0 0 18px rgba(57, 255, 20, .35); transition: transform .12s, box-shadow .12s; }
+.cenet-btn-reporte .cenet-icon { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cenet-btn-reporte:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 28px rgba(57, 255, 20, .6); }
+.cenet-btn-reporte:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cenet-btn-reporte:disabled { opacity: .7; cursor: progress; }
+@media (max-width: 680px) { .cenet-btn-reporte { width: 100%; } }
+
+/* ───────── Móvil: el panel de resultados tapa la barra de búsqueda (no se encima) y todo cabe en el ancho ───────── */
+@media (max-width: 960px) { .cenet-drawer { z-index: 38; } }
+@media (max-width: 680px) {
+  :root { --drawer-w: 100vw; }
+  .cenet-drawer { width: 100%; border-left: 0; }
+  .cenet-drawer__header { flex-wrap: wrap; }
+  .cenet-drawer__meta { flex-wrap: wrap; }
+  .cenet-kpi-grid { grid-template-columns: 1fr 1fr; }
+  .cenet-sc { padding: 6px 10px; min-height: 0; gap: 6px 12px; }
+  .cenet-sc__acciones { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .cenet-sc__acciones::-webkit-scrollbar { display: none; }
+  .cenet-sc__btn { flex: 0 0 auto; white-space: nowrap; padding: 6px 10px; font-size: .8rem; }
+  .cenet-sc-modal, .cenet-bd, .cenet-sc-panel { max-width: 100%; }
+  img, svg, canvas, table { max-width: 100%; }
+}
+@media (max-width: 960px) {
+  body:has(.cenet-drawer.is-open) .cenet-cmdbar-wrap { visibility: hidden; }
+  .cenet-drawer { background: var(--glass-bg-strong); }
+}
