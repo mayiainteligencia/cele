@@ -8,14 +8,15 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional
 from xml.sax.saxutils import escape
 
-from PIL import Image
+import requests
+from PIL import Image, ImageDraw
 from reportlab.lib.colors import HexColor
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
-from reportlab.platypus import BaseDocTemplate, Frame, KeepTogether, PageTemplate, Paragraph, Spacer, Table, TableStyle
+from reportlab.platypus import BaseDocTemplate, Image as RLImage, Frame, KeepTogether, PageTemplate, Paragraph, Spacer, Table, TableStyle
 
 from social import llm
 
@@ -30,6 +31,51 @@ def _t(x: Any) -> str:
     """Texto seguro para Helvetica (Latin-1): quita emojis y símbolos fuera de rango y escapa XML."""
     s = "" if x is None else str(x)
     return escape("".join(c for c in s if ord(c) < 256 or c in "–—“”‘’…•"))
+
+
+def _tokens(t: str) -> List[str]:
+    return re.sub(r"[^a-z0-9 ]+", " ", unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()).split()
+
+
+def foto(entrada: Dict[str, Any]) -> Optional[bytes]:
+    """Foto de la persona buscada (solo modo persona): 1) la de su propia cuenta si ya vino en los posts; 2) Wikipedia si el título coincide con el nombre.
+    PNG recortado en círculo, o None. Nunca falla el reporte."""
+    if entrada.get("modo") != "persona":
+        return None
+    nombre = str(entrada.get("tema") or "").strip()
+    toks = _tokens(nombre)
+    if len(toks) < 2:
+        return None
+    urls: List[str] = []
+    for p in (entrada.get("resumen") or {}).get("posts_recientes") or []:
+        u = p.get("user") or {}
+        if u.get("profilePic") and p.get("tipo_fuente") == "persona" and _tokens(u.get("name")) == toks:
+            urls.append(u["profilePic"])
+            break
+    try:
+        h = {"User-Agent": "ceNetwork-reporte/1.0"}
+        w = requests.get("https://es.wikipedia.org/w/api.php", params={"action": "query", "list": "search", "srsearch": nombre, "srlimit": 1, "format": "json"}, headers=h, timeout=4).json()
+        t = (w.get("query", {}).get("search") or [{}])[0].get("title")
+        if t and len(_tokens(t)) >= 2 and all(x in toks for x in _tokens(t)):   # el título (a veces sin segundo apellido) debe estar contenido en el nombre buscado
+            sm = requests.get(f"https://es.wikipedia.org/api/rest_v1/page/summary/{requests.utils.quote(t.replace(' ', '_'))}", headers=h, timeout=4).json()
+            if sm.get("type") == "standard" and (sm.get("thumbnail") or {}).get("source"):
+                urls.append(sm["thumbnail"]["source"])
+    except Exception:
+        pass
+    for u in urls:
+        try:
+            im = Image.open(io.BytesIO(requests.get(u, headers={"User-Agent": "ceNetwork-reporte/1.0"}, timeout=5).content)).convert("RGB")
+            m = min(im.size)
+            im = im.crop(((im.width - m) // 2, 0, (im.width - m) // 2 + m, m)).resize((300, 300), Image.LANCZOS)   # recorte desde arriba: la cara
+            mask = Image.new("L", (300, 300), 0)
+            ImageDraw.Draw(mask).ellipse((0, 0, 299, 299), fill=255)
+            im.putalpha(mask)
+            out = io.BytesIO()
+            im.save(out, "PNG")
+            return out.getvalue()
+        except Exception:
+            continue
+    return None
 
 
 def datos(entrada: Dict[str, Any]) -> Dict[str, Any]:
@@ -141,7 +187,7 @@ def _lista(items: List[str], e: Dict[str, ParagraphStyle], color: str = NEON) ->
     return [Paragraph(f'<font color="{color}">■</font>&nbsp;&nbsp;{_t(i)}', e["body"]) for i in items] if items else [Paragraph("Sin datos suficientes.", e["small"])]
 
 
-def pdf(entrada: Dict[str, Any], d: Dict[str, Any], n: Dict[str, Any]) -> bytes:
+def pdf(entrada: Dict[str, Any], d: Dict[str, Any], n: Dict[str, Any], img: Optional[bytes] = None) -> bytes:
     e = _estilos()
     buf = io.BytesIO()
     doc = BaseDocTemplate(buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=16 * mm, bottomMargin=16 * mm, title=f"Reporte · {d['tema']}", author="ceNetwork")
@@ -149,8 +195,14 @@ def pdf(entrada: Dict[str, Any], d: Dict[str, Any], n: Dict[str, Any]) -> bytes:
     doc.addPageTemplates([PageTemplate(id="p", frames=[Frame(doc.leftMargin, doc.bottomMargin, ancho, A4[1] - 32 * mm, id="f")], onPage=_fondo)])
     s: List[Any] = []
     # Portada
-    s += [Paragraph("REPORTE DE ESCUCHA SOCIAL", e["small"]), Spacer(1, 4), Paragraph(_t(d["tema"]), e["h1"]), Spacer(1, 4),
-          Paragraph(_t(f"{d['periodo']} · {', '.join(d['plataformas']) or 'sin plataforma'} · {d['fecha']}"), e["small"]), Spacer(1, 12)]
+    portada = [Paragraph("REPORTE DE ESCUCHA SOCIAL", e["small"]), Spacer(1, 4), Paragraph(_t(d["tema"]), e["h1"]), Spacer(1, 4),
+               Paragraph(_t(f"{d['periodo']} · {', '.join(d['plataformas']) or 'sin plataforma'} · {d['fecha']}"), e["small"])]
+    if img:
+        tp = Table([[RLImage(io.BytesIO(img), 30 * mm, 30 * mm), portada]], colWidths=[36 * mm, ancho - 36 * mm])
+        tp.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
+        s += [tp, Spacer(1, 12)]
+    else:
+        s += [*portada, Spacer(1, 12)]
     sent = d["sentimiento"] or {}
     kp = [("Posts analizados", d["total_posts"]), ("Relevantes", d["relevantes"]), ("Interacciones", d["interacciones"]), ("Muestra de terceros", (d["confianza"].get("nivel") or "—").upper())]
     t = Table([[Paragraph(_t(v), e["kpi"]) for _, v in kp], [Paragraph(_t(k), e["small"]) for k, _ in kp]], colWidths=[ancho / 4] * 4)
@@ -217,7 +269,7 @@ def generar(entrada: Dict[str, Any], refrescar: bool = False) -> tuple:
     d = datos(entrada)
     previa = (entrada.get("resumen") or {}).get("reporte_ia")
     n = previa if previa and previa.get("ia") and not refrescar else narrativa(d)
-    return pdf(entrada, d, n), n
+    return pdf(entrada, d, n, foto(entrada)), n
 
 
 def nombre_archivo(entrada: Dict[str, Any]) -> str:

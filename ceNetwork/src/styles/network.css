@@ -1938,4 +1938,4 @@ body.cenet-sc-bloqueado { overflow: hidden; }
 }
 
 .cenet-brand-logo { height: 32px; width: auto; flex: 0 0 auto; object-fit: contain; }
-body.light-mode .cenet-brand-logo { content: url('/cerebro-logo.png'); }
+body.light-mode .cenet-brand-logo { content: url('../../cerebro-logo.png'); }
