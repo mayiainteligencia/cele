@@ -8,6 +8,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional
 from xml.sax.saxutils import escape
 
+from PIL import Image
 from reportlab.lib.colors import HexColor
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
@@ -21,6 +22,7 @@ from social import llm
 NEON, NEON2, NEGRO, PANEL, TEXTO, GRIS = "#C6FF00", "#E4FF5C", "#050505", "#101410", "#F2F5F2", "#8A9A8A"
 ROJO, AMBAR = "#FF4D6A", "#FFC83D"
 LOGO = Path(__file__).parent / "assets" / "logo.png"
+LOGO_W, LOGO_H = (Image.open(LOGO).size if LOGO.exists() else (1, 1))
 TIPO_ETQ = {"persona": "La persona", "oficial": "Oficial", "afin": "Afín", "medio": "Medios", "ciudadano": "Ciudadanos", "sin_clasificar": "Sin clasificar"}
 
 
@@ -115,9 +117,9 @@ def _fondo(c, doc) -> None:
     c.rect(0, 0, w, h, stroke=0, fill=1)
     c.setFillColor(HexColor(NEON))
     c.rect(0, h - 5 * mm, w, 5 * mm, stroke=0, fill=1)
-    if LOGO.exists():   # logo blanco arriba a la derecha en todas las páginas
-        lw = 38 * mm
-        c.drawImage(ImageReader(str(LOGO)), w - 15 * mm - lw, h - 17 * mm, width=lw, height=lw * 63 / 395, mask="auto")
+    if LOGO.exists():   # logo de Cerebro Electoral (versión para fondo negro) arriba a la derecha en todas las páginas
+        lw = 30 * mm
+        c.drawImage(ImageReader(str(LOGO)), w - 15 * mm - lw, h - 11 * mm - lw * LOGO_H / LOGO_W, width=lw, height=lw * LOGO_H / LOGO_W, mask="auto")
     c.setFont("Helvetica", 8)
     c.setFillColor(HexColor(GRIS))
     c.drawString(15 * mm, 8 * mm, "ceNetwork · Reporte de escucha social · Generado con apoyo de IA: validar antes de publicar")

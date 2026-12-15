@@ -1957,3 +1957,9 @@ tr:nth-child(5n+5) .barra__relleno { --serie-1: var(--serie-5); }
 /* ── Insignias: fichas planas ── */
 .badge { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.03em; border-radius: 6px; }
 .aviso-simulado { border-radius: 14px; background: rgba(255, 176, 32, 0.07); }
+
+/* Logo de Cerebro Electoral para fondo oscuro (texto blanco) */
+.ce-logo-img { display: block; object-fit: contain; box-sizing: border-box; }
+.ce-logo-img--chip { height: 32px; width: auto; }
+.ce-logo-img--round { width: 72%; height: auto; max-height: 72%; margin: auto; padding: 0; border-radius: 0; object-fit: contain; }
+.avatar .ce-logo-img--round { width: 80%; height: auto; max-height: 80%; object-fit: contain; border-radius: 0; }

@@ -1211,3 +1211,6 @@ body {
   .pill--yellow { background: rgba(180,83,9,0.08) !important;  color: #92400e !important; border-color: rgba(180,83,9,0.2) !important; }
   .pill--purple { background: rgba(109,40,217,0.08) !important; color: #4c1d95 !important; border-color: rgba(109,40,217,0.2) !important; }
 }
+
+.topbar__logo { height: 30px; width: auto; margin-left: auto; object-fit: contain; flex: 0 0 auto; }
+[data-theme="light"] .topbar__logo { content: url('../assets/cerebro-logo.png'); }

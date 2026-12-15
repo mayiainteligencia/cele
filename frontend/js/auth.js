@@ -189,7 +189,7 @@ function renderSidebar() {
   nav.innerHTML = `
     <div class="sidebar__avatar">
       <a href="index.html" class="avatar avatar--sm avatar--ce" data-tooltip="${_t('brand')} (${_t('brand.short')})">
-        <span class="ce-brand-badge">${_t('brand.short')}</span>
+        <img class="ce-logo-img ce-logo-img--round" src="assets/images/logo/cerebroLogoFondoNegro.png" alt="Cerebro Electoral">
       </a>
     </div>
     <ul class="sidebar__nav">

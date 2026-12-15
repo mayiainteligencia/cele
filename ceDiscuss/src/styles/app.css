@@ -187,3 +187,5 @@ select:disabled { background-color: var(--color-surface-2); color: var(--color-m
 }
 @media (max-width: 360px) { .btn--lg { padding-inline: var(--space-4); } .bars li { grid-template-columns: 1fr 2rem; } .bars__track { grid-column: 1 / -1; grid-row: 2; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+.brand__logo { height: 34px; width: auto; object-fit: contain; }

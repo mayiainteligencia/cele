@@ -196,3 +196,5 @@ body[data-role="coordinador"] .rcard { padding: var(--space-3); }
   .seg button { padding: 0 12px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.brand-logo { height: 30px; width: auto; object-fit: contain; }

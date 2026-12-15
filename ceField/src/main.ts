@@ -19,7 +19,7 @@ const SCREENS: Record<Screen, (r: HTMLElement) => () => void> = { inicio, ruta, 
 const app = document.getElementById('app')!;
 app.innerHTML = `
   <header class="top">
-    <div class="brand" aria-label="ceField">${icon('pin', 22)}<span>ce<strong>Field</strong></span></div>
+    <div class="brand" aria-label="ceField"><img class="brand-logo" src="./cerebro-logo-dark.png" alt="Cerebro Electoral">${icon('pin', 22)}<span>ce<strong>Field</strong></span></div>
     <div class="seg seg--role" role="radiogroup" aria-label="Rol">
       <button type="button" role="radio" data-role="brigadista">Brigadista</button>
       <button type="button" role="radio" data-role="coordinador">Coordinador</button>
